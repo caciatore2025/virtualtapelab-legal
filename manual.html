@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual — VirtualTapeLab 1.0.0</title>
+  <meta name="description" content="The VirtualTapeLab 1.0.0 manual: requirements, VMTAPE 2.2, recording, playback, the field inspector, Label Studio, converter modes, language switching, and support.">
+  <meta name="author" content="CACCIATORE">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="application-name" content="VirtualTapeLab">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="manual.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VirtualTapeLab">
+  <meta property="og:title" content="Manual — VirtualTapeLab 1.0.0">
+  <meta property="og:description" content="The VirtualTapeLab 1.0.0 manual: requirements, VMTAPE 2.2, recording, playback, the field inspector, Label Studio, converter modes, language switching, and support.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Manual — VirtualTapeLab 1.0.0">
+  <meta name="twitter:description" content="The VirtualTapeLab 1.0.0 manual: requirements, VMTAPE 2.2, recording, playback, the field inspector, Label Studio, converter modes, language switching, and support.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top" class="page-manual" data-page="manual">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" data-page="index.html" aria-label="VirtualTapeLab home" data-i18n-aria="common.brandHome">
+        <span class="brand-mark" aria-hidden="true">VTL</span>
+        <span class="brand-name">VirtualTapeLab</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary" data-i18n-aria="common.primaryNav">
+        <a class="nav-link" href="index.html#support" data-page="index.html" data-hash="support" data-i18n="common.nav.home">Home / Support</a>
+<a class="nav-link" href="privacy.html" data-page="privacy.html" data-i18n="common.nav.privacy">Privacy</a>
+<a class="nav-link is-current" href="manual.html" data-page="manual.html" aria-current="page" data-i18n="common.nav.manual">Manual</a>
+      </nav>
+      <div class="language-picker">
+        <select id="language-select" aria-label="Language" data-i18n-aria="common.language">
+          <option value="en" selected>Language</option>
+          <option value="zh-Hans">简体中文 / Language</option>
+          <option value="zh-Hant">繁體中文 / Language</option>
+          <option value="ja">日本語 / Language</option>
+          <option value="ko">한국어 / Language</option>
+          <option value="fr">Français / Language</option>
+          <option value="de">Deutsch / Language</option>
+          <option value="es">Español / Language</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="manual.eyebrow">User Manual · VirtualTapeLab 1.0.0</span></p>
+      <h1 id="page-title" class="page-title" data-i18n="manual.title">From first side to archive copy.</h1>
+      <p class="page-lead" data-i18n="manual.lead">This guide follows the work in the order you meet it. Each section stands alone, but the first three form the shortest path from audio files to a finished two-sided tape.</p>
+      <div class="page-meta">
+        <div><span class="meta-label" data-i18n="manual.updatedLabel">Last updated</span><time datetime="2026-12-13" data-i18n="manual.updatedDate">December 13, 2026</time></div>
+        <div><span class="meta-label">VMTAPE</span><span>2.2</span></div>
+        <div><span class="meta-label">VTL</span><span>1.0.0</span></div>
+      </div>
+    </header>
+
+    <div class="manual-layout">
+      <aside class="toc-panel" aria-label="On this page" data-i18n-aria="manual.tocTitle">
+        <div class="toc-head">
+          <span class="toc-kicker" data-i18n="manual.tocTitle">On this page</span>
+          <span class="toc-count" aria-hidden="true">01—08</span>
+        </div>
+        <nav class="toc-links">
+          <a href="#s1"><span aria-hidden="true">01</span><span data-i18n="manual.toc1">1. Requirements and quick start</span></a>
+          <a href="#s2"><span aria-hidden="true">02</span><span data-i18n="manual.toc2">2. What a VMTAPE 2.2 file is</span></a>
+          <a href="#s3"><span aria-hidden="true">03</span><span data-i18n="manual.toc3">3. Recording</span></a>
+          <a href="#s4"><span aria-hidden="true">04</span><span data-i18n="manual.toc4">4. Playback</span></a>
+          <a href="#s5"><span aria-hidden="true">05</span><span data-i18n="manual.toc5">5. Field inspector</span></a>
+          <a href="#s6"><span aria-hidden="true">06</span><span data-i18n="manual.toc6">6. Label Studio</span></a>
+          <a href="#s7"><span aria-hidden="true">07</span><span data-i18n="manual.toc7">7. Converter</span></a>
+          <a href="#s8"><span aria-hidden="true">08</span><span data-i18n="manual.toc8">8. Language and support</span></a>
+        </nav>
+      </aside>
+
+      <article class="manual-document">
+        <section class="manual-section" id="s1" aria-labelledby="s1-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">01</span>
+            <h2 id="s1-title" data-i18n="manual.s1Title">1. Requirements and quick start</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s1p1">VirtualTapeLab is a native Apple Silicon macOS app. It needs macOS 14 Sonoma or later, plus enough free space for the tape you are about to record. Source audio should play correctly in QuickTime or Finder; the app imports decoded local audio, not streaming links.</p>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s1ReqTitle">Before the first recording</h3>
+              <ul class="check-list">
+                <li data-i18n="manual.s1Req1">An Apple Silicon Mac running macOS 14 or later.</li>
+                <li data-i18n="manual.s1Req2">Local audio files or folders you own, or an existing .vmtape file.</li>
+                <li data-i18n="manual.s1Req3">A destination folder for the new tape. Keep the source and the tape separate until you have verified the result.</li>
+                <li data-i18n="manual.s1Req4">For album work, one folder with the tracks in the order you want. File-name order is used as the starting point.</li>
+              </ul>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s1QuickTitle">Quick start</h3>
+              <ol class="step-list">
+                <li data-i18n="manual.s1Quick1">Launch the app and choose Import Audio. Pick a single file, several files, or an album folder. Dragging files or folders onto the deck works too.</li>
+                <li data-i18n="manual.s1Quick2">In the preflight sheet, confirm the title, track order, tape formulation, compression, and A/B split. The sheet estimates the tape before anything is written.</li>
+                <li data-i18n="manual.s1Quick3">Choose where to save the .vmtape and start the recording. Recording writes a new file; the source audio is left untouched.</li>
+                <li data-i18n="manual.s1Quick4">The finished tape loads into the deck and appears in the library. Press Play, then open Field Inspector if you want to see what is on the tape.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="manual-block callout-block">
+            <h3 data-i18n="manual.s1OpenTitle">Opening a tape by double-click</h3>
+            <p data-i18n="manual.s1OpenBody">Every .vmtape is a macOS document. Double-click it in Finder, drag it onto the app, or use Open Tape inside the deck. If macOS has not associated the file type yet, choose VirtualTapeLab once in the Open With menu. The tape is read from its own magnetic state, so the original source folder does not need to be present.</p>
+            <p class="small-note" data-i18n="manual.s1OpenNote">A finished tape is complete on its own. Importing the source audio again is only necessary to create a different master.</p>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s2" aria-labelledby="s2-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">02</span>
+            <h2 id="s2-title" data-i18n="manual.s2Title">2. What a VMTAPE 2.2 file is</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s2Lead">A .vmtape is not a renamed WAV or a compressed copy of the album. It is a model of a recorded cassette: the magnetic state, the two sides, the formulation, the label metadata, and the integrity information all live in one local file.</p>
+
+          <div class="knowledge-grid">
+            <article>
+              <span class="knowledge-index" aria-hidden="true">01</span>
+              <h3 data-i18n="manual.s2k1Title">Magnetic state, not source PCM</h3>
+              <p data-i18n="manual.s2k1Body">VirtualTapeLab records a persistent magnetization pattern. The original PCM is not stored inside the tape. Playback is reconstructed through a head and transport model, which is why the same tape can respond differently to different machine settings.</p>
+            </article>
+            <article>
+              <span class="knowledge-index" aria-hidden="true">02</span>
+              <h3 data-i18n="manual.s2k2Title">Two sides in one file</h3>
+              <p data-i18n="manual.s2k2Body">VMTAPE 2.2 is a dual-side container. Side A and side B share one physical tape model and keep separate mirrored timelines, leaders, and track lists. The file opens as one cassette in the deck.</p>
+            </article>
+            <article>
+              <span class="knowledge-index" aria-hidden="true">03</span>
+              <h3 data-i18n="manual.s2k3Title">The formulation is part of the medium</h3>
+              <p data-i18n="manual.s2k3Body">The selected tape type fixes the magnetic and playback character stored with the recording. Changing a playback head or EQ later can change the sound; it does not rewrite the recorded formulation.</p>
+            </article>
+            <article>
+              <span class="knowledge-index" aria-hidden="true">04</span>
+              <h3 data-i18n="manual.s2k4Title">The label travels with the tape</h3>
+              <p data-i18n="manual.s2k4Body">Label artwork, layout choices, and track titles are stored as metadata in the .vmtape. A receiving TapePhono build that does not understand a newer label field can ignore it while still playing the audio.</p>
+            </article>
+            <article>
+              <span class="knowledge-index" aria-hidden="true">05</span>
+              <h3 data-i18n="manual.s2k5Title">Integrity checks are local</h3>
+              <p data-i18n="manual.s2k5Body">The file carries CRC32 integrity checks for its structure and stored data. VirtualTapeLab verifies them when it opens a tape and reports a failure instead of silently playing damaged material.</p>
+            </article>
+            <article>
+              <span class="knowledge-index" aria-hidden="true">06</span>
+              <h3 data-i18n="manual.s2k6Title">Playback depends on the machine</h3>
+              <p data-i18n="manual.s2k6Body">A tape does not have one fixed sound. Head geometry, deck character, equalization, speed, crosstalk, and mechanical stability all take part at playback. The tape preserves the recording; the deck shapes the result.</p>
+            </article>
+          </div>
+
+          <div class="manual-block compat-block">
+            <span class="block-tag" aria-hidden="true">VMTAPE 2.2 / TAPEPHONO</span>
+            <h3 data-i18n="manual.s2CompatTitle">TapePhono compatibility</h3>
+            <p data-i18n="manual.s2CompatBody">VMTAPE 2.2 is shared with TapePhono releases that support the format. Move the .vmtape as a single file and keep a backup. A reader that needs a newer format version will say so rather than opening the tape incorrectly.</p>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s3" aria-labelledby="s3-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">03</span>
+            <h2 id="s3-title" data-i18n="manual.s3Title">3. Recording</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s3Lead">Recording starts from local audio. The preflight is where the tape is planned: programme, order, sides, formulation, compression, level, and EQ. Nothing is written until you confirm.</p>
+
+          <h3 data-i18n="manual.s3ModesTitle">Single, album, and manual sides</h3>
+          <div class="mode-grid">
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">A/B / 01</span>
+              <h4 data-i18n="manual.s3SingleTitle">Single audio</h4>
+              <p data-i18n="manual.s3SingleBody">Choose Import Single Audio for a test tone, a short recording, or a one-track tape. The preflight opens immediately and keeps the source file where it is.</p>
+            </article>
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">A/B / 02</span>
+              <h4 data-i18n="manual.s3AlbumTitle">Album or folder</h4>
+              <p data-i18n="manual.s3AlbumBody">Choose Import Album Folder to add a group of tracks. The app reads the metadata and file order, then proposes a balanced split. You can reorder before recording.</p>
+            </article>
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">A/B / 03</span>
+              <h4 data-i18n="manual.s3ManualTitle">Manual A/B split</h4>
+              <p data-i18n="manual.s3ManualBody">Move the split point when automatic balancing puts a track on the wrong side. Side A always keeps at least one track, and side B starts with the track after the split. Review both side durations before proceeding.</p>
+            </article>
+          </div>
+
+          <div class="manual-block">
+            <h3 data-i18n="manual.s3TapeTitle">Choose the tape</h3>
+            <ul class="tape-options">
+              <li data-i18n="manual.s3Tape1">Type I · 120 µs — the familiar ferric starting point: rounded top end and forgiving level behaviour.</li>
+              <li data-i18n="manual.s3Tape2">Type II · 70 µs — a brighter, firmer character with a quieter top end.</li>
+              <li data-i18n="manual.s3Tape3">Type IV Metal · 70 µs — the widest dynamic range and the firmest bass in the set.</li>
+              <li data-i18n="manual.s3Tape4">Vintage Lo-Fi — a softer top end and a thicker, dustier texture for deliberately worn results.</li>
+            </ul>
+            <p class="small-note" data-i18n="manual.s3TapeNote">These are VirtualTapeLab’s example formulation models. They are not measurements of, or claims about, any real tape manufacturer or product.</p>
+          </div>
+
+          <h3 data-i18n="manual.s3CodecTitle">Compression</h3>
+          <div class="codec-grid">
+            <article class="codec-card">
+              <span class="codec-tag">LZFSE</span>
+              <h4 data-i18n="manual.s3Codec1Title">LZFSE</h4>
+              <p data-i18n="manual.s3Codec1Body">The recommended default. It keeps file sizes practical and is readable on macOS 14 and later.</p>
+            </article>
+            <article class="codec-card">
+              <span class="codec-tag">LZMESH</span>
+              <h4 data-i18n="manual.s3Codec2Title">LZMESH</h4>
+              <p data-i18n="manual.s3Codec2Body">A denser option for Apple Silicon systems running macOS 27 or later. It is disabled on hosts without the encoder. Choose it only when every reader that must open the tape meets those requirements.</p>
+            </article>
+            <article class="codec-card">
+              <span class="codec-tag">RAW</span>
+              <h4 data-i18n="manual.s3Codec3Title">RAW</h4>
+              <p data-i18n="manual.s3Codec3Body">Stores the blocks without compression. Files are larger, and the stored data is left as-is. Use it for diagnostics or when you specifically need an uncompressed container.</p>
+            </article>
+          </div>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s3EqTitle">EQ and record level</h3>
+              <p data-i18n="manual.s3EqBody">The formulation sets the replay equalization standard. Record EQ shapes the programme before it is written, and the level control sets headroom. Watch the peak indicators and leave room for transients; a hotter meter is not a better master. Double-click a slider to return it to its default.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s3StepsTitle">The recording pass</h3>
+              <ol class="step-list">
+                <li data-i18n="manual.s3Step1">Add the audio, check the order, and choose automatic or manual A/B splitting.</li>
+                <li data-i18n="manual.s3Step2">Select a formulation and codec, then set the record level and EQ with the programme playing.</li>
+                <li data-i18n="manual.s3Step3">Prepare a label in Label Studio if you want it embedded from the first open. The label can also be added later.</li>
+                <li data-i18n="manual.s3Step4">Confirm the destination and record. When the pass finishes, open the tape and spot-check both sides before moving the source files.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s4" aria-labelledby="s4-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">04</span>
+            <h2 id="s4-title" data-i18n="manual.s4Title">4. Playback</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s4Lead">The transport behaves like a deck, but the controls reach further than a cassette player’s. Every sound-shaping setting is auditioned live and carried into WAV export.</p>
+
+          <div class="control-strip" aria-hidden="true">
+            <span class="control-play">▶</span>
+            <span class="control-chip">◀◀</span>
+            <span class="control-chip">▶▶</span>
+            <span class="control-chip control-chip-active">0.5×</span>
+            <span class="control-chip">1×</span>
+            <span class="control-chip">2×</span>
+            <span class="control-chip">REV</span>
+            <span class="control-chip">A/B</span>
+            <span class="control-chip">AUTO</span>
+          </div>
+
+          <div class="manual-stack">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s4TransportTitle">Transport and sides</h3>
+              <p data-i18n="manual.s4TransportBody">Play and pause from the current position; Stop keeps the position; rewind and fast-forward search through the side. The A/B control flips the cassette. Loading or flipping a tape does not start playback by itself.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s4SpeedTitle">Speed and reverse</h3>
+              <p data-i18n="manual.s4SpeedBody">The speed control runs from 0.5× to 2×. Use the reverse chip or move the speed below zero to play backwards, and return to a positive speed to play forward. Pitch and tape character follow the transport, so slow playback sounds slower rather than being time-stretched.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s4AutoTitle">Auto-reverse</h3>
+              <p data-i18n="manual.s4AutoBody">Three modes are stored with the machine: Off stops at the end of every side; Once plays side A and then side B, stopping at the end of B; Loop alternates A and B at every end. Auto-reverse applies to two-sided tapes. A manual flip always leaves you in control.</p>
+            </div>
+          </div>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s4MachineTitle">Head geometry and deck character</h3>
+              <p data-i18n="manual.s4MachineBody">Head geometry changes how the virtual head reads the recorded field: alignment, contact, and the resulting frequency and phase response. Deck character adds the machine’s own colour and saturation. These are playback decisions, not edits to the tape.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s4CrossTitle">Crosstalk, wow, flutter, and stability</h3>
+              <p data-i18n="manual.s4CrossBody">Crosstalk controls how much signal leaks between channels and across the two sides, including the reverse-side pickup model. Wow is slow pitch drift; flutter is faster modulation. Stability sets how steadily the transport holds speed. Small changes are more convincing than extreme ones.</p>
+            </div>
+          </div>
+
+          <div class="manual-block">
+            <h3 data-i18n="manual.s4ExportTitle">24-bit WAV export</h3>
+            <p data-i18n="manual.s4ExportBody">Export WAV renders the current side through the active playback model at 24-bit, 48 kHz. It uses the current head geometry, deck character, EQ, crosstalk, and mechanical settings. The tape and its source files are not changed; the WAV is a new file.</p>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s5" aria-labelledby="s5-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">05</span>
+            <h2 id="s5-title" data-i18n="manual.s5Title">5. Field inspector</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s5Lead">Field Inspector is a reading instrument for the tape, not a settings panel. Open it while a tape is loaded and move the transport to see how the stored field changes along the recording.</p>
+
+          <div class="field-visual" aria-hidden="true">
+            <div class="field-plot">
+              <div class="field-plot-head">
+                <span>FIELD / PLAYBACK</span>
+                <span class="field-live">● LIVE</span>
+              </div>
+              <svg viewBox="0 0 700 250">
+                <defs>
+                  <linearGradient id="field-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#eb6a1b" stop-opacity="0.22"/>
+                    <stop offset="1" stop-color="#eb6a1b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M50 52H670M50 100H670M50 148H670M50 196H670" stroke="#3c3730" stroke-width="1" opacity="0.55"/>
+                <path d="M50 210 C 104 200 122 154 170 150 S 236 188 288 160 S 356 82 412 92 S 476 160 524 138 S 592 58 670 76" fill="none" stroke="#ff8a47" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M50 210 C 104 200 122 154 170 150 S 236 188 288 160 S 356 82 412 92 S 476 160 524 138 S 592 58 670 76 L670 218 L50 218 Z" fill="url(#field-fade)"/>
+                <path d="M50 182 C 106 174 126 127 176 124 S 244 160 300 130 S 370 58 426 68 S 488 134 540 110 S 606 36 670 50" fill="none" stroke="#f1e5d5" stroke-width="1.3" stroke-dasharray="3 7" opacity="0.78"/>
+                <path d="M50 210H670" stroke="#5b5248" stroke-width="1"/>
+                <circle cx="412" cy="92" r="4" fill="#eb6a1b"/>
+              </svg>
+              <div class="field-legend">
+                <span><i class="legend-dot legend-orange"></i>M(x)</span>
+                <span><i class="legend-dot legend-cream"></i>Φ(x)</span>
+              </div>
+            </div>
+            <div class="particle-panel">
+              <div class="particle-head">
+                <span>DOMAIN / PARTICLES</span>
+                <span>POLARITY</span>
+              </div>
+              <div class="particle-array"></div>
+              <div class="particle-foot">
+                <span>MAGNETIC DOMAIN</span>
+                <span class="particle-scan"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s5CurvesTitle">M(x) and Φ(x)</h3>
+              <p data-i18n="manual.s5CurvesBody">M(x) shows magnetization along the tape. Φ(x) shows the replay flux the head derives from that state. Compare the two curves as you scrub: the first belongs to the medium, the second to what the machine can read from it.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s5ParticlesTitle">The magnetic-domain particle view</h3>
+              <p data-i18n="manual.s5ParticlesBody">The particle array is a spatial projection of the magnetic domain. Each point shows local polarity and how it turns over along the tape; the pattern moves as the transport advances. It is a way to see structure and transitions, not a guarantee of playback quality.</p>
+            </div>
+          </div>
+          <div class="manual-block">
+            <h3 data-i18n="manual.s5ReadTitle">Reading the display</h3>
+            <p data-i18n="manual.s5ReadBody">Pause and scrub to hold a region still. Try the same tape with a different head geometry or EQ and watch which part of the response changes. Compare dense and quiet passages, and switch sides to see how mirrored material sits on the physical tape.</p>
+            <p class="small-note" data-i18n="manual.s5Note">The inspector is about shape, transition, and behaviour. Read the field itself rather than looking for a fabricated precision number.</p>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s6" aria-labelledby="s6-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">06</span>
+            <h2 id="s6-title" data-i18n="manual.s6Title">6. Label Studio</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s6Lead">A label is part of the object. Label Studio builds the artwork you see in the cassette window, stores the design with the tape, and can write it into an existing recording without touching the shell or the audio.</p>
+
+          <div class="label-visual" aria-hidden="true">
+            <div class="label-sheet">
+              <div class="label-stripe"></div>
+              <div class="label-copy">
+                <span class="label-meta">VIRTUAL TAPE LAB / MASTER</span>
+                <span class="label-title">A / B</span>
+                <span class="label-sub">SIDE PORTRAIT · 2048 × 900</span>
+              </div>
+              <div class="label-window">
+                <span></span><span></span>
+              </div>
+            </div>
+            <div class="label-swatches">
+              <span class="swatch swatch-paper"></span>
+              <span class="swatch swatch-ink"></span>
+              <span class="swatch swatch-orange"></span>
+              <span class="swatch swatch-sage"></span>
+            </div>
+          </div>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6ShellTitle">Three shells</h3>
+              <p data-i18n="manual.s6ShellBody">Solid shells hold a classic printed label. Translucent shells let the design sit under the plastic. Open-reel shells expose the reels and hide the label by design; the saved design stays with the tape and appears if you switch the shell to solid or translucent in Appearance.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6LayoutTitle">Five layouts</h3>
+              <p data-i18n="manual.s6LayoutBody">Choose Side Portrait for a cover-led side label, Classic Split for title and track columns, Full Poster for edge-to-edge artwork, Dual Wings for a mirrored spread, or Retro Studio for a period print treatment. All five use the same programme data and export at the same size.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6TrackTitle">Up to 10 tracks per side</h3>
+              <p data-i18n="manual.s6TrackBody">A side can print up to 10 track entries. If the side has more, one localised overflow line summarises the remainder, so the layout never collapses into unreadable text. Both sides are counted independently.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6ImageTitle">Artwork and typography</h3>
+              <p data-i18n="manual.s6ImageBody">Drag the cover to reposition it, scroll or pinch to zoom, and use the rotation and feather controls to place it. Feather softens the edges. Typography, label language, side badge, and print bands stay independent of the image.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6ColorTitle">Paper, accent, and contrast</h3>
+              <p data-i18n="manual.s6ColorBody">Start from a paper and accent preset, or set custom colours. Auto ink picks the highest-contrast text colour for the chosen background. Review the preview at reading size; colour choice remains yours, including choices that sit below formal accessibility contrast.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s6WriteTitle">Prepare, write, or export</h3>
+              <p data-i18n="manual.s6WriteBody">Open Label Studio from the import preflight to embed a label in a new recording. From a loaded tape, Write to Tape updates the existing .vmtape while keeping its shell and audio unchanged and verifying the result. Export PNG produces a lossless 2048 × 900 image with a transparent background at the location you choose.</p>
+            </div>
+          </div>
+          <p class="small-note" data-i18n="manual.s6Note">The tape stores the composed label and its layout recipe, not the original source photograph. Re-import artwork if you want to adjust a future version of that design.</p>
+        </section>
+
+        <section class="manual-section" id="s7" aria-labelledby="s7-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">07</span>
+            <h2 id="s7-title" data-i18n="manual.s7Title">7. Converter</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s7Lead">The converter copies tapes for other needs. It is deliberately separate from recording: the source stays read-only, and every result is a new file that you can verify before replacing anything.</p>
+
+          <div class="manual-block">
+            <h3 data-i18n="manual.s7AddTitle">Adding sources</h3>
+            <p data-i18n="manual.s7AddBody">Add .vmtape files, drop a folder, choose a tape from the library, or send the tape currently in the deck. Folders are scanned for tapes, and duplicate paths are ignored. A saved library row can be queued even when its volume is offline; the row shows the unavailable state until the drive returns.</p>
+          </div>
+
+          <h3 data-i18n="manual.s7ModesTitle">Three modes</h3>
+          <div class="mode-grid converter-grid">
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">01</span>
+              <h4 data-i18n="manual.s7Mode1Title">Bit-Exact</h4>
+              <p data-i18n="manual.s7Mode1Body">Keeps the source spatial rate and reproduces the stored magnetic state exactly, block for block. Use it for a faithful copy or a codec change without repacking.</p>
+            </article>
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">02</span>
+              <h4 data-i18n="manual.s7Mode2Title">Compact</h4>
+              <p data-i18n="manual.s7Mode2Body">Keeps the same rate and full bandwidth, but rebuilds the magnetic domain in a denser representation. It produces a smaller archive or playback copy. It is not intended as a physical re-record master.</p>
+            </article>
+            <article class="mode-card">
+              <span class="mode-tag" aria-hidden="true">03</span>
+              <h4 data-i18n="manual.s7Mode3Title">Portable48</h4>
+              <p data-i18n="manual.s7Mode3Body">Resamples the magnetization to the 48 kHz portable grid and writes a compressed copy for sharing. A source already at or below 48 kHz cannot be upsampled and should stay Bit-Exact or Compact.</p>
+            </article>
+          </div>
+
+          <div class="manual-cols">
+            <div class="manual-block">
+              <h3 data-i18n="manual.s7SafeTitle">Read-only source, new destination</h3>
+              <p data-i18n="manual.s7SafeBody">The converter never opens the source for writing. It writes a temporary file, verifies the result, and only then renames it into place. An existing destination is never overwritten; a new name is chosen instead. Cancelling removes the partial file and leaves the source untouched.</p>
+            </div>
+            <div class="manual-block">
+              <h3 data-i18n="manual.s7QueueTitle">The workbench queue</h3>
+              <p data-i18n="manual.s7QueueBody">Rows convert one at a time. Each row can be retried, revealed in Finder, or removed. Removing a row clears only the workbench entry: it does not delete the source, a finished output, or the library tape, and a folder rescan does not silently add it back. Add it again when you want it in the queue.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="manual-section" id="s8" aria-labelledby="s8-title">
+          <div class="chapter-head">
+            <span class="chapter-number" aria-hidden="true">08</span>
+            <h2 id="s8-title" data-i18n="manual.s8Title">8. Language and support</h2>
+          </div>
+          <p class="chapter-lead" data-i18n="manual.s8Lead">The eight documentation languages are complete, not partial overlays. The interface language and the documentation language are independent: the app can stay in one language while this manual opens in another.</p>
+
+          <div class="manual-block">
+            <h3 data-i18n="manual.s8LangTitle">Changing language</h3>
+            <p data-i18n="manual.s8LangBody">Use the selector at the top of any page. It always shows the chosen language name next to “Language”. The page title, description, navigation, and text update immediately without a reload. A ?lang= link takes priority for that visit, then the saved choice, then your browser language, with English as the fallback. Links between Home, Privacy, and Manual keep the current language.</p>
+          </div>
+
+          <h3 data-i18n="manual.s8FaqTitle">Troubleshooting and common questions</h3>
+          <div class="faq-panel manual-faq">
+            <details>
+              <summary data-i18n="manual.s8Faq1Q">An external disk with my tapes is disconnected.</summary>
+              <p data-i18n="manual.s8Faq1A">Reconnect and mount the disk, then rescan its folder or reopen the library. The library keeps local bookmarks for folders you authorized, so an offline tape can return without being re-recorded. If macOS mounted the disk at a different location, add the new folder once. Never delete the only copy of a .vmtape while its disk is unavailable.</p>
+            </details>
+            <details>
+              <summary data-i18n="manual.s8Faq2Q">What does a CRC32 error mean?</summary>
+              <p data-i18n="manual.s8Faq2A">CRC32 is the checksum used to verify the tape’s structure and stored data. A failure means the file was truncated, altered, or damaged, often during a copy or a drive problem. Keep the original, work from a backup, and do not edit the file in place. If the same error repeats, contact support with the exact message and the file’s size.</p>
+            </details>
+            <details>
+              <summary data-i18n="manual.s8Faq3Q">Where do I get help?</summary>
+              <p data-i18n="manual.s8Faq3A">Email tapephono2026@gmail.com. Include the VirtualTapeLab version, macOS version, the action that failed, the exact error text, and whether the tape is on an internal or external disk. Attach a screenshot if it helps. Do not send copyrighted audio or private files unless support specifically asks for a minimal test file.</p>
+            </details>
+          </div>
+
+          <div class="manual-contact">
+            <span class="block-tag" aria-hidden="true">VTL / SUPPORT</span>
+            <h3 data-i18n="manual.s8SupportTitle">Contact</h3>
+            <p data-i18n="manual.s8SupportBody">VirtualTapeLab is designed and built by CACCIATORE. Support is handled by email at tapephono2026@gmail.com. Privacy questions and data-rights requests can use the same address. We normally reply within 30 days.</p>
+            <a class="contact-email" href="mailto:tapephono2026@gmail.com">tapephono2026@gmail.com</a>
+          </div>
+
+          <a class="back-top" href="#top"><span aria-hidden="true">↑</span><span data-i18n="common.backTop">Back to top</span></a>
+        </section>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-intro">
+        <a class="brand" href="index.html" data-page="index.html" aria-label="VirtualTapeLab home" data-i18n-aria="common.brandHome">
+        <span class="brand-mark" aria-hidden="true">VTL</span>
+        <span class="brand-name">VirtualTapeLab</span>
+      </a>
+        <p class="footer-tagline" data-i18n="common.footerTagline">A local-first virtual tape deck and archive workstation for macOS.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Documentation" data-i18n-aria="common.documentationNav">
+        <a href="index.html#support" data-page="index.html" data-hash="support" data-i18n="common.nav.home">Home / Support</a>
+        <a href="privacy.html" data-page="privacy.html" data-i18n="common.nav.privacy">Privacy</a>
+        <a href="manual.html" data-page="manual.html" data-i18n="common.nav.manual">Manual</a>
+        <a href="#top" data-i18n="common.backTop">Back to top</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <p>© 2026 CACCIATORE <span class="meta-sep">/</span> <span data-i18n="common.designedBy">Designed &amp; Built by</span> CACCIATORE <span class="meta-sep">/</span> VTL 1.0.0</p>
+      <p data-i18n="common.footerNote">Static site. No third-party scripts, fonts, trackers, or cookies.</p>
+    </div>
+  </footer>
+</body>
+</html>
