@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VirtualTapeLab — virtual tape deck and archive for macOS</title>
-  <meta name="description" content="VirtualTapeLab is a local-first virtual tape deck and archive workstation for macOS 14 or later. Record VMTAPE 2.2 tapes, play through a modelled head, design labels, and keep every file on your Mac.">
+  <title>VirtualTapeLab — Virtual tape deck for macOS</title>
+  <meta name="description" content="VirtualTapeLab 1.0.0 for macOS: record, play, inspect, and label VMTAPE 2.2 tapes locally. Manual, privacy policy, and support.">
   <meta name="author" content="CACCIATORE">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="application-name" content="VirtualTapeLab">
@@ -15,28 +15,28 @@
   <link rel="canonical" href="index.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VirtualTapeLab">
-  <meta property="og:title" content="VirtualTapeLab — virtual tape deck and archive for macOS">
-  <meta property="og:description" content="VirtualTapeLab is a local-first virtual tape deck and archive workstation for macOS 14 or later. Record VMTAPE 2.2 tapes, play through a modelled head, design labels, and keep every file on your Mac.">
+  <meta property="og:title" content="VirtualTapeLab — Virtual tape deck for macOS">
+  <meta property="og:description" content="VirtualTapeLab 1.0.0 for macOS: record, play, inspect, and label VMTAPE 2.2 tapes locally. Manual, privacy policy, and support.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VirtualTapeLab — virtual tape deck and archive for macOS">
-  <meta name="twitter:description" content="VirtualTapeLab is a local-first virtual tape deck and archive workstation for macOS 14 or later. Record VMTAPE 2.2 tapes, play through a modelled head, design labels, and keep every file on your Mac.">
+  <meta name="twitter:title" content="VirtualTapeLab — Virtual tape deck for macOS">
+  <meta name="twitter:description" content="VirtualTapeLab 1.0.0 for macOS: record, play, inspect, and label VMTAPE 2.2 tapes locally. Manual, privacy policy, and support.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/app.js" defer></script>
 </head>
 <body id="top" class="page-index" data-page="index">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+
   <header class="site-header">
     <div class="nav-shell">
       <a class="brand" href="index.html" data-page="index.html" aria-label="VirtualTapeLab home" data-i18n-aria="common.brandHome">
-        <span class="brand-mark" aria-hidden="true">VTL</span>
         <span class="brand-name">VirtualTapeLab</span>
       </a>
       <nav class="primary-nav" aria-label="Primary" data-i18n-aria="common.primaryNav">
-        <a class="nav-link is-current" href="index.html#support" data-page="index.html" data-hash="support" aria-current="page" data-i18n="common.nav.home">Home / Support</a>
-<a class="nav-link" href="privacy.html" data-page="privacy.html" data-i18n="common.nav.privacy">Privacy</a>
-<a class="nav-link" href="manual.html" data-page="manual.html" data-i18n="common.nav.manual">Manual</a>
+        <a class="nav-link is-current" href="#support" aria-current="page" data-i18n="common.nav.home">Home / Support</a>
+        <a class="nav-link" href="privacy.html" data-page="privacy.html" data-i18n="common.nav.privacy">Privacy</a>
+        <a class="nav-link" href="manual.html" data-page="manual.html" data-i18n="common.nav.manual">Manual</a>
       </nav>
       <div class="language-picker">
         <select id="language-select" aria-label="Language" data-i18n-aria="common.language">
@@ -54,264 +54,53 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="home.eyebrow">Virtual tape deck &amp; archive workstation</span></p>
-        <h1 id="hero-title" class="hero-title" data-i18n="home.title">Tape, without the shelf.</h1>
-        <p class="hero-lead" data-i18n="home.lead">VirtualTapeLab records audio from your Mac into VMTAPE 2.2 tapes, then plays those tapes through a transport and playback head you can hear, inspect, and adjust. No account, no upload, no server waiting in the background.</p>
-        <p class="credit-line"><span class="credit-rule" aria-hidden="true"></span><span data-i18n="home.credit">Designed &amp; Built by CACCIATORE</span></p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="manual.html" data-page="manual.html" data-i18n="home.ctaManual">Read the manual</a>
-          <a class="button button-quiet" href="#support" data-i18n="home.ctaSupport">Get support</a>
-        </div>
-        <p class="privacy-badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span data-i18n="home.badge">Data Not Collected · local files only</span>
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title" class="home-title" data-i18n="home.title">VirtualTapeLab</h1>
+      <p class="home-lead" data-i18n="home.lead">Record, play, inspect, and label VMTAPE 2.2 tapes on your Mac, with every file kept locally.</p>
+    </section>
+
+    <div class="block-grid">
+      <article class="block-card">
+        <h2 data-i18n="home.manualTitle">Manual</h2>
+        <p data-i18n="home.manualBody">Set up the app, record a tape, play it back, inspect the field, design a label, and convert or manage your library.</p>
+        <a class="text-link" href="manual.html" data-page="manual.html" data-i18n="home.manualLink">Open the manual</a>
+      </article>
+
+      <article class="block-card">
+        <h2 data-i18n="home.privacyTitle">Privacy</h2>
+        <p data-i18n="home.privacyBody">No account, no tracking, and no data collection. All processing stays on your Mac.</p>
+        <a class="text-link" href="privacy.html" data-page="privacy.html" data-i18n="home.privacyLink">Read the privacy policy</a>
+      </article>
+
+      <article class="block-card block-support" id="support">
+        <h2 data-i18n="home.supportTitle">Support &amp; Requirements</h2>
+        <p data-i18n="home.supportBody">Email the developer for questions, bug reports, or privacy requests. Include your macOS version, app version, and the exact error text.</p>
+        <p class="email-line">
+          <span class="field-label" data-i18n="home.emailLabel">Support email</span>
+          <a class="contact-email" href="mailto:tapephono2026@gmail.com">tapephono2026@gmail.com</a>
         </p>
-      </div>
-
-      <div class="hero-deck">
-        <div class="deck-plate">
-          <div class="deck-plate-head" aria-hidden="true">
-            <span>VTL / REFERENCE DECK</span>
-            <span class="deck-led">●</span>
+        <dl class="spec-list">
+          <div class="spec-row">
+            <dt data-i18n="home.reqOsLabel">System</dt>
+            <dd data-i18n="home.reqOsValue">macOS 14+ · Apple Silicon</dd>
           </div>
-          <svg class="deck-drawing" viewBox="0 0 640 420" aria-hidden="true">
-            <defs>
-              <linearGradient id="shell-fill" x1="0" y1="0" x2="0.8" y2="1">
-                <stop offset="0" stop-color="#292520"/>
-                <stop offset="1" stop-color="#171513"/>
-              </linearGradient>
-              <linearGradient id="label-fill" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#eb6a1b"/>
-                <stop offset="1" stop-color="#d65b12"/>
-              </linearGradient>
-            </defs>
-            <rect x="24" y="22" width="592" height="376" rx="26" fill="#11100f"/>
-            <rect x="40" y="38" width="560" height="344" rx="20" fill="url(#shell-fill)" stroke="#4b4338" stroke-width="2"/>
-            <path d="M76 78 H564" stroke="#5b5043" stroke-width="1" opacity="0.55"/>
-            <path d="M76 342 H564" stroke="#5b5043" stroke-width="1" opacity="0.55"/>
-            <rect x="72" y="66" width="496" height="230" rx="12" fill="#0c0c0c" stroke="#41392f"/>
-            <path d="M196 178 C262 150 376 150 444 178" fill="none" stroke="#8b542c" stroke-width="3" opacity="0.8"/>
-            <path d="M196 194 C262 222 376 222 444 194" fill="none" stroke="#5e4936" stroke-width="2" opacity="0.8"/>
-            <g transform="translate(180 164)">
-              <circle r="76" fill="#211d18" stroke="#5f5548" stroke-width="2"/>
-              <circle r="61" fill="#0e0d0c" stroke="#79644c" stroke-width="2"/>
-              <g class="cassette-reel">
-                <circle r="52" fill="#141210" stroke="#9b7c56" stroke-width="2" stroke-dasharray="4 10"/>
-                <path d="M0 -48 V48 M-42 -24 L42 24 M-42 24 L42 -24" stroke="#8d704e" stroke-width="3" opacity="0.7"/>
-                <circle r="21" fill="#eb6a1b"/>
-                <circle r="10" fill="#17130e"/>
-                <path d="M-7 0 H7 M0 -7 V7" stroke="#f5e9d8" stroke-width="2"/>
-              </g>
-            </g>
-            <g transform="translate(460 164)">
-              <circle r="76" fill="#211d18" stroke="#5f5548" stroke-width="2"/>
-              <circle r="61" fill="#0e0d0c" stroke="#79644c" stroke-width="2"/>
-              <g class="cassette-reel cassette-reel-slow">
-                <circle r="52" fill="#141210" stroke="#9b7c56" stroke-width="2" stroke-dasharray="4 10"/>
-                <path d="M0 -48 V48 M-42 -24 L42 24 M-42 24 L42 -24" stroke="#8d704e" stroke-width="3" opacity="0.7"/>
-                <circle r="21" fill="#eb6a1b"/>
-                <circle r="10" fill="#17130e"/>
-                <path d="M-7 0 H7 M0 -7 V7" stroke="#f5e9d8" stroke-width="2"/>
-              </g>
-            </g>
-            <rect x="76" y="260" width="488" height="22" rx="5" fill="#100f0e" stroke="#3e372f"/>
-            <circle cx="102" cy="271" r="3" fill="#6c6255"/>
-            <circle cx="538" cy="271" r="3" fill="#6c6255"/>
-            <rect x="64" y="292" width="512" height="74" rx="7" fill="url(#label-fill)"/>
-            <rect x="78" y="305" width="2" height="48" fill="#3f240f" opacity="0.65"/>
-            <text x="96" y="330" fill="#1b120b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="2">VIRTUAL TAPE LAB</text>
-            <text x="96" y="352" fill="#2b1a0e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">MAGNETIC STATE / VMTAPE 2.2</text>
-            <text x="540" y="330" fill="#1b120b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="1">SIDE A</text>
-            <text x="540" y="350" fill="#2b1a0e" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">A / B</text>
-          </svg>
-          <div class="deck-plate-foot" aria-hidden="true">
-            <span>FIELD / M(x) / Φ(x)</span>
-            <span>LOCAL / OFFLINE</span>
+          <div class="spec-row">
+            <dt data-i18n="home.reqFormatLabel">Tape format</dt>
+            <dd data-i18n="home.reqFormatValue">VMTAPE 2.2</dd>
           </div>
-        </div>
-        <p class="deck-caption" data-i18n="home.visualCaption">One physical cassette model, two mirrored sides. The label in the window is designed in the app and saved with the tape.</p>
-      </div>
-    </section>
-
-    <section class="spec-strip" aria-label="Runs on" data-i18n-aria="home.specPlatformLabel">
-      <div class="spec-cell">
-        <span class="spec-label" data-i18n="home.specPlatformLabel">Runs on</span>
-        <strong data-i18n="home.specPlatformValue">macOS 14+ · Apple Silicon</strong>
-      </div>
-      <div class="spec-cell">
-        <span class="spec-label" data-i18n="home.specFormatLabel">Tape format</span>
-        <strong data-i18n="home.specFormatValue">VMTAPE 2.2</strong>
-      </div>
-      <div class="spec-cell">
-        <span class="spec-label" data-i18n="home.specStorageLabel">Storage</span>
-        <strong data-i18n="home.specStorageValue">Files on your Mac</strong>
-      </div>
-    </section>
-
-    <section class="section process-section" aria-labelledby="process-title">
-      <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="home.whyEyebrow">The workstation</span></p>
-        <h2 id="process-title" data-i18n="home.whyTitle">Built for the way tape behaves.</h2>
-        <p class="section-lead" data-i18n="home.whyLead">This is not a cassette skin over a playlist. Recording, playback, inspection, and labelling all work from the magnetic state stored in the file.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <span class="feature-number">01</span>
-            <span class="feature-rule" aria-hidden="true"></span>
-            <h3 data-i18n="home.feature1Title">Record</h3>
+          <div class="spec-row">
+            <dt data-i18n="home.reqVersionLabel">Version</dt>
+            <dd data-i18n="home.reqVersionValue">1.0.0</dd>
           </div>
-          <p data-i18n="home.feature1Body">Bring in one track, a full album, or a folder. Choose a tape formulation, split A/B by hand, set level and EQ, then write a VMTAPE 2.2 master to the folder you choose.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <span class="feature-number">02</span>
-            <span class="feature-rule" aria-hidden="true"></span>
-            <h3 data-i18n="home.feature2Title">Play</h3>
-          </div>
-          <p data-i18n="home.feature2Body">Run from half speed to double speed, play backwards, and let auto-reverse take the next side. Head geometry, deck character, crosstalk, wow, flutter, and stability are controls you can hear.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <span class="feature-number">03</span>
-            <span class="feature-rule" aria-hidden="true"></span>
-            <h3 data-i18n="home.feature3Title">Inspect</h3>
-          </div>
-          <p data-i18n="home.feature3Body">Watch M(x) and Φ(x) move with the tape, and look into the magnetic-domain particle view. The field inspector shows the shape of the recording instead of asking you to trust a number.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <span class="feature-number">04</span>
-            <span class="feature-rule" aria-hidden="true"></span>
-            <h3 data-i18n="home.feature4Title">Label</h3>
-          </div>
-          <p data-i18n="home.feature4Body">Design a label for solid, translucent, or open-reel shells in five layouts. Export a transparent image, or write it straight into a tape without changing its shell or audio.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section docs-section" aria-labelledby="docs-title">
-      <div class="section-heading section-heading-row">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="home.docsEyebrow">Read before you need it</span></p>
-          <h2 id="docs-title" data-i18n="home.docsTitle">The details, without a maze.</h2>
-        </div>
-      </div>
-      <div class="doc-grid">
-        <article class="doc-card">
-          <div class="doc-card-top">
-            <span class="doc-index">01</span>
-            <span class="doc-glyph" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="28" height="28"><path d="M14 3l9 4v6c0 6-3.8 10-9 12-5.2-2-9-6-9-12V7l9-4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 14l3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            </span>
-          </div>
-          <h3 data-i18n="home.privacyTitle">Privacy, in short</h3>
-          <p data-i18n="home.privacyBody">VirtualTapeLab collects no data. Everything the app knows stays in its local library and in the files you choose.</p>
-          <ul class="check-list">
-            <li data-i18n="home.privacyPoint1">No account, server, ads, telemetry, or tracking.</li>
-            <li data-i18n="home.privacyPoint2">Only the files and folders you explicitly select.</li>
-            <li data-i18n="home.privacyPoint3">App Store privacy answer: Data Not Collected.</li>
-          </ul>
-          <a class="text-link" href="privacy.html" data-page="privacy.html"><span data-i18n="home.privacyLink">Read the 12-section Privacy Policy</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="doc-card doc-card-manual">
-          <div class="doc-card-top">
-            <span class="doc-index">02</span>
-            <span class="doc-glyph" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="28" height="28"><rect x="4" y="4" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h12M8 13h12M8 17h7" stroke="currentColor" stroke-width="1.5"/></svg>
-            </span>
-          </div>
-          <h3 data-i18n="home.manualTitle">Manual, in order</h3>
-          <p data-i18n="home.manualBody">Start with requirements, then follow one recording from source files to A/B sides. Later sections cover inspection, labels, and portable archive copies.</p>
-          <ul class="check-list">
-            <li data-i18n="home.manualPoint1">Record a single track or split an album.</li>
-            <li data-i18n="home.manualPoint2">Understand playback, reverse, and WAV export.</li>
-            <li data-i18n="home.manualPoint3">Build labels and convert archival copies.</li>
-          </ul>
-          <a class="text-link" href="manual.html" data-page="manual.html"><span data-i18n="home.manualLink">Open the full manual</span><span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section support-section" id="support" aria-labelledby="support-title">
-      <div class="support-grid">
-        <div class="support-copy">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="home.supportEyebrow">Support</span></p>
-          <h2 id="support-title" data-i18n="home.supportTitle">If something sounds wrong.</h2>
-          <p class="section-lead" data-i18n="home.supportLead">Write to the developer directly. Include your macOS version, VirtualTapeLab version, the file format involved, and what you were doing when the problem appeared. A screenshot of the deck or an error is useful. Please do not send private audio or files you do not own.</p>
-          <div class="contact-card">
-            <span class="contact-label" data-i18n="home.emailLabel">Support email</span>
-            <a class="contact-email" href="mailto:tapephono2026@gmail.com">tapephono2026@gmail.com</a>
-            <p data-i18n="home.emailNote">This is the only support channel for VirtualTapeLab. There is no ticket portal and no account to sign into.</p>
-          </div>
-          <div class="requirements">
-            <h3 data-i18n="home.reqTitle">Requirements at a glance</h3>
-            <ul class="numbered-list">
-              <li data-i18n="home.req1">macOS 14 Sonoma or later on an Apple Silicon Mac.</li>
-              <li data-i18n="home.req2">Local audio or .vmtape files; the originals are never modified by recording.</li>
-              <li data-i18n="home.req3">No network connection is needed for recording, playback, labelling, or conversion.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="faq-panel">
-          <h3 data-i18n="home.faqTitle">Quick answers</h3>
-          <details>
-            <summary data-i18n="home.faq1Q">How do I open a tape?</summary>
-            <p data-i18n="home.faq1A">Double-click a .vmtape file, drag it onto the deck, or use Open Tape. A missing source audio file does not break an existing tape: the tape contains magnetic state, not a link to your source PCM.</p>
-          </details>
-          <details>
-            <summary data-i18n="home.faq2Q">Does the app upload or phone home?</summary>
-            <p data-i18n="home.faq2A">No. There is no account and no developer server. The app does not make background network requests. Privacy and manual pages open in your browser only when you click them.</p>
-          </details>
-          <details>
-            <summary data-i18n="home.faq3Q">What happens when I remove a tape?</summary>
-            <p data-i18n="home.faq3A">Removing a tape from the library removes the index entry, not the .vmtape on disk. Delete the file in Finder when you mean to delete it. Uninstalling the app clears its local library and preferences.</p>
-          </details>
-          <details>
-            <summary data-i18n="home.faq4Q">My recording drive is offline.</summary>
-            <p data-i18n="home.faq4A">Connect and mount the drive, then rescan or reopen the folder. Security-scoped bookmarks let the library regain access when the volume mounts again. Nothing is written to the drive until you explicitly record or convert.</p>
-          </details>
-          <details>
-            <summary data-i18n="home.faq5Q">Does VMTAPE 2.2 work with TapePhono?</summary>
-            <p data-i18n="home.faq5A">VirtualTapeLab writes the dual-side VMTAPE 2.2 container shared with TapePhono builds that support the format. Newer label metadata may be ignored by an older reader; the audio and sides remain intact.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-banner" aria-labelledby="closing-title">
-      <div class="closing-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span>VTL / 1.0.0</span></p>
-        <h2 id="closing-title" data-i18n="home.closingTitle">No cloud. Just the deck.</h2>
-        <p data-i18n="home.closingBody">Your tapes are files. Your labels are yours. Your library opens without a connection.</p>
-      </div>
-      <a class="button button-primary" href="manual.html" data-page="manual.html" data-i18n="home.closingCta">Start with the manual</a>
-    </section>
+        </dl>
+      </article>
+    </div>
 
   </main>
 
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-intro">
-        <a class="brand" href="index.html" data-page="index.html" aria-label="VirtualTapeLab home" data-i18n-aria="common.brandHome">
-        <span class="brand-mark" aria-hidden="true">VTL</span>
-        <span class="brand-name">VirtualTapeLab</span>
-      </a>
-        <p class="footer-tagline" data-i18n="common.footerTagline">A local-first virtual tape deck and archive workstation for macOS.</p>
-      </div>
-      <nav class="footer-nav" aria-label="Documentation" data-i18n-aria="common.documentationNav">
-        <a href="index.html#support" data-page="index.html" data-hash="support" data-i18n="common.nav.home">Home / Support</a>
-        <a href="privacy.html" data-page="privacy.html" data-i18n="common.nav.privacy">Privacy</a>
-        <a href="manual.html" data-page="manual.html" data-i18n="common.nav.manual">Manual</a>
-        <a href="#top" data-i18n="common.backTop">Back to top</a>
-      </nav>
-    </div>
-    <div class="footer-meta">
-      <p>© 2026 CACCIATORE <span class="meta-sep">/</span> <span data-i18n="common.designedBy">Designed &amp; Built by</span> CACCIATORE <span class="meta-sep">/</span> VTL 1.0.0</p>
-      <p data-i18n="common.footerNote">Static site. No third-party scripts, fonts, trackers, or cookies.</p>
-    </div>
+    <p class="footer-line">© 2026 CACCIATORE · VirtualTapeLab 1.0.0</p>
+    <p class="footer-note" data-i18n="common.footerNote">No analytics, cookies, or third-party requests.</p>
   </footer>
 </body>
 </html>

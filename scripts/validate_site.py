@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the VirtualTapeLab static legal and support site.
+"""Validate the VirtualTapeLab support and documentation site.
 
-The script uses only the Python standard library. It checks translation
-coverage, forbidden technical copy, internal links and anchors, offline asset
-policy, English no-JS fallbacks, SEO basics, and the language switcher contract.
+The script uses only the Python standard library. It checks the minimal page
+structure, eight-language coverage, copy policy, offline asset policy, language
+switching contract, responsive rules, browser captures, and internal links.
 
 Run from the repository root:
     python3 scripts/validate_site.py
@@ -11,10 +11,12 @@ Run from the repository root:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from html.parser import HTMLParser
@@ -26,6 +28,7 @@ PAGES = ("index.html", "privacy.html", "manual.html")
 PAGE_IDS = {"index.html": "home", "privacy.html": "privacy", "manual.html": "manual"}
 LANGUAGES = ("en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "de", "es")
 CONTACT_EMAIL = "tapephono2026@gmail.com"
+FOOTER_LINE = "© 2026 CACCIATORE · VirtualTapeLab 1.0.0"
 REQUIRED_FILES = (
     "index.html",
     "privacy.html",
@@ -37,6 +40,92 @@ REQUIRED_FILES = (
     "scripts/validate_site.py",
     "README.md",
     ".nojekyll",
+    "screenshots/simplified-home-zh.png",
+    "screenshots/simplified-privacy-zh.png",
+    "screenshots/simplified-manual-zh.png",
+    "screenshots/mobile-home-zh.png",
+)
+SCREENSHOTS = {
+    "screenshots/simplified-home-zh.png": (1440, 900, True),
+    "screenshots/simplified-privacy-zh.png": (1440, 900, False),
+    "screenshots/simplified-manual-zh.png": (1440, 900, False),
+    "screenshots/mobile-home-zh.png": (390, 844, True),
+}
+DECORATIVE_CLASSES = {
+    "hero",
+    "hero-copy",
+    "hero-title",
+    "hero-deck",
+    "deck-plate",
+    "deck-drawing",
+    "deck-caption",
+    "cassette-reel",
+    "feature-grid",
+    "feature-card",
+    "closing-banner",
+    "spec-strip",
+    "apple-note",
+    "control-strip",
+    "field-visual",
+    "field-plot",
+    "field-legend",
+    "particle-panel",
+    "particle-array",
+    "particle-scan",
+    "label-visual",
+    "label-sheet",
+    "label-swatches",
+    "eyebrow",
+    "privacy-badge",
+    "badge-dot",
+    "brand-mark",
+    "footer-grid",
+    "footer-intro",
+    "footer-nav",
+    "footer-meta",
+    "doc-grid",
+    "doc-card",
+    "mode-grid",
+    "mode-card",
+    "codec-grid",
+    "codec-card",
+    "knowledge-grid",
+    "tape-options",
+    "check-list",
+    "numbered-list",
+    "contact-card",
+    "button",
+    "button-primary",
+    "button-quiet",
+    "summary-icon",
+    "toc-count",
+    "meta-sep",
+}
+FORBIDDEN_PHRASES = (
+    "Tape, without the shelf.",
+    "VTL / REFERENCE DECK",
+    "REFERENCE DECK",
+    "Built for the way tape behaves.",
+    "No cloud. Just the deck.",
+    "No cloud. Just",
+    "server waiting",
+    "A label is part of the object",
+    "This guide follows the work in the order you meet it",
+    "The tape preserves",
+    "a hotter meter is not a better master",
+    "Small changes are more convincing",
+    "Read the field itself",
+    "App Review Guidelines",
+    "5.1.1",
+    "5.1.2",
+    "Designed & Built by",
+    "programme",
+    "Portable48",
+    "Portable48k",
+    "VMTAPE1.0",
+    "VMTAPE 1.0",
+    "VMTAPE 2.0",
+    "VMTAPE 2.1",
 )
 
 errors: list[str] = []
@@ -69,7 +158,7 @@ def read_text(path: Path) -> str:
 
 
 class PageAudit(HTMLParser):
-    """Small, dependency-free HTML audit used for links and page basics."""
+    """Small dependency-free HTML audit used for structure and links."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -78,6 +167,7 @@ class PageAudit(HTMLParser):
         self.anchors: list[str] = []
         self.tag_records: list[tuple[str, dict[str, str]]] = []
         self.aria_i18n: list[tuple[str, str]] = []
+        self.classes: set[str] = set()
         self.h1_count = 0
         self.option_records: list[tuple[str, str, str]] = []
         self._select_stack: list[str | None] = []
@@ -98,15 +188,13 @@ class PageAudit(HTMLParser):
     def script_blocks(self) -> list[tuple[dict[str, str], str]]:
         return self._script_blocks
 
-    @property
-    def style_blocks(self) -> list[str]:
-        return [" ".join(part for part in [self._style_buffer]).strip()]
-
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = {name.lower(): (value or "") for name, value in attrs}
         self.tag_records.append((tag.lower(), attributes))
         if "data-i18n-aria" in attributes:
             self.aria_i18n.append((attributes["data-i18n-aria"], attributes.get("aria-label", "")))
+        for class_name in attributes.get("class", "").split():
+            self.classes.add(class_name)
 
         element_id = attributes.get("id")
         if element_id:
@@ -194,7 +282,7 @@ def wcag_ratio(foreground: str, background: str) -> float:
 
 
 def extract_data_i18n(html_text: str) -> list[tuple[str, str]]:
-    """Return (key, English fallback text) for the generated leaf elements."""
+    """Return (entry name, English fallback text) for plain leaf elements."""
 
     pattern = re.compile(
         r'<(?P<tag>[a-zA-Z0-9]+)\b[^>]*?\bdata-i18n="(?P<key>[^"]+)"[^>]*>(?P<text>.*?)</(?P=tag)>',
@@ -209,19 +297,19 @@ def extract_data_i18n(html_text: str) -> list[tuple[str, str]]:
     return results
 
 
-def banned_token_failures(label: str, text: str) -> list[str]:
-    """Scan one source document using the project's copy policy.
+def content_failures(label: str, text: str) -> list[str]:
+    """Scan one source document using the project copy policy.
 
-    CRC32 is the single required technical identifier containing a bare digit
-    sequence that resembles a count. Every other occurrence of the two banned
-    numeric strings is rejected, including inside longer tokens.
+    CRC32 is the only permitted technical identifier that contains the banned
+    digit pair. Every other occurrence of that pair, and every occurrence of the
+    other banned numeric strings, is rejected.
     """
 
     failures: list[str] = []
     lower = text.casefold()
 
     case_insensitive_terms = {
-        "hysteron": "forbidden internal magnetic-state term",
+        "hysteron": "forbidden magnetic-state term",
         "preisach": "forbidden magnetic model name",
         "v22idx01": "forbidden index token",
         "16-bit state": "forbidden bit-width description",
@@ -232,6 +320,28 @@ def banned_token_failures(label: str, text: str) -> list[str]:
         "m_rev": "forbidden state field name",
         "assets.car": "forbidden compiled-assets reference",
         "ac bias": "forbidden implementation detail",
+        "count128": "forbidden count token",
+        "count32": "forbidden count token",
+        "portable48": "obsolete Portable48 spelling",
+        "program": "forbidden programme/program wording",
+        "节目": "forbidden Chinese programme wording",
+        "節目": "forbidden Chinese programme wording",
+        "プログラム": "forbidden Japanese programme wording",
+        "프로그램": "forbidden Korean programme wording",
+        "designed & built by": "duplicate author credit",
+        "5.1.1": "removed review-guideline banner",
+        "5.1.2": "removed review-guideline banner",
+        "app review guidelines": "removed review-guideline banner",
+        "reference deck": "removed deck-plate label",
+        "no cloud. just": "removed closing marketing line",
+        "server waiting": "removed marketing phrase",
+        "a label is part of the object": "removed marketing phrase",
+        "this guide follows the work in the order you meet it": "removed guide phrasing",
+        "the tape preserves": "removed marketing phrase",
+        "a hotter meter is not a better master": "removed lecturing phrase",
+        "small changes are more convincing": "removed lecturing phrase",
+        "read the field itself": "removed lecturing phrase",
+        "built for the way tape behaves": "removed marketing line",
     }
     for needle, reason in case_insensitive_terms.items():
         if needle in lower:
@@ -243,28 +353,36 @@ def banned_token_failures(label: str, text: str) -> list[str]:
         (r"\bVMTAPE\s+(?:1\.0|1\.1|2\.0|2\.1)(?:\.\d+)?\b", "forbidden historical tape format"),
         (r"\b(?:AES(?:-\d+)?|key\s+carrier|protected\s+asset\s+key)\b", "forbidden protected-asset detail"),
         (r"\b(?:cell\s+counts?|cell\s+width|cell_width|bit\s+depths?)\b", "forbidden cell or bit-width wording"),
+        (r"\b4\s*[x×]\s*(?:24|32)\b", "forbidden channel-count notation"),
+        (r"\bkeys\b", "forbidden key material wording"),
     ):
         for match in re.finditer(pattern, text):
             failures.append(f"{label}: {reason} ({match.group(0)})")
 
-    width_pattern = re.compile(r"\b(\d{1,3})[\s-]?bit\b", re.IGNORECASE)
-    for match in width_pattern.finditer(text):
-        value = match.group(1)
-        if value != "24":
-            failures.append(f"{label}: bit width must not be stated ({match.group(0)})")
-
-    if "128" in text:
-        failures.append(f"{label}: forbidden numeric string 128")
-
     without_crc = text.replace("CRC32", "")
+    if without_crc.casefold().count("crc32") != 0:
+        failures.append(f"{label}: CRC32 must be written in the required uppercase form")
+    if "128" in without_crc:
+        failures.append(f"{label}: forbidden numeric string 128")
+    if "96" in without_crc:
+        failures.append(f"{label}: forbidden numeric string 96")
     if "32" in without_crc:
-        failures.append(f"{label}: forbidden numeric string 32 outside the required CRC32 term")
+        excerpt = without_crc[max(0, without_crc.find("32") - 12) : without_crc.find("32") + 14]
+        failures.append(f"{label}: forbidden numeric string 32 outside CRC32 ({excerpt!r})")
 
     return failures
 
 
+def png_size(path: Path) -> tuple[int, int] | None:
+    data = path.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) < 24:
+        return None
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height
+
+
 def main() -> int:
-    print("VirtualTapeLab legal/support validation")
+    print("VirtualTapeLab support/site validation")
     print("=" * 45)
 
     # Files and parseability -------------------------------------------------
@@ -280,6 +398,7 @@ def main() -> int:
     catalog_raw = read_text(ROOT / "assets/i18n.json")
     readme = read_text(ROOT / "README.md")
     nojekyll = read_text(ROOT / ".nojekyll")
+    favicon = read_text(ROOT / "assets/favicon.svg")
 
     try:
         catalog = json.loads(catalog_raw)
@@ -299,7 +418,11 @@ def main() -> int:
         page_parsers[page] = parser
 
     check(not nojekyll.strip(), ".nojekyll must be empty")
-    check("VirtualTapeLab" in readme and "localhost" in readme, "README must explain local preview and identify the site")
+    check("VirtualTapeLab" in readme and "localhost" in readme, "README must identify the site and explain local preview")
+    check("VTL" in favicon, "favicon must carry the VTL wordmark")
+    check(not re.search(r"cassette|reel|deck|<circle", favicon, re.IGNORECASE), "favicon must not contain cassette, reel, deck, or circular artwork")
+    check(len(favicon.encode("utf-8")) < 1200, "favicon should be a simple local wordmark")
+    check("227" in readme and "screenshots" in readme, "README must state the 227-entry catalog and screenshot notes")
 
     # Translation catalog ----------------------------------------------------
     check(isinstance(catalog, dict), "i18n catalog must be a JSON object")
@@ -313,14 +436,14 @@ def main() -> int:
 
     reference_language = "en"
     reference_keys = set(catalog.get(reference_language, {}).keys())
-    check(bool(reference_keys), "English translation dictionary is empty")
+    check(len(reference_keys) >= 200, f"English catalog is unexpectedly small ({len(reference_keys)} entries)")
 
     for language in LANGUAGES:
         values = catalog.get(language)
         if not isinstance(values, dict):
             continue
         keys = set(values)
-        check(keys == reference_keys, f"{language}: key set differs from English")
+        check(keys == reference_keys, f"{language}: entry set differs from English")
         empty = sorted(key for key, value in values.items() if not isinstance(value, str) or not value.strip())
         check(not empty, f"{language}: empty or non-string values: {empty[:6]}")
 
@@ -383,35 +506,137 @@ def main() -> int:
     # Required translation content ------------------------------------------
     for language in LANGUAGES:
         values = catalog[language]
-        checks = [
-            ("CRC32", values.get("manual.s2k5Body", "") + values.get("manual.s8Faq2Q", "") + values.get("manual.s8Faq2A", "")),
-            ("CACCIATORE", values.get("home.credit", "") + values.get("privacy.contactNameValue", "")),
-            ("tapephono2026@gmail.com", values.get("manual.s8Faq3A", "") + values.get("manual.s8SupportBody", "")),
-            ("VMTAPE 2.2", values.get("home.specFormatValue", "") + values.get("manual.s2Lead", "")),
-        ]
-        for needle, haystack in checks:
-            check(needle in haystack, f"{language}: required content {needle!r} missing")
+        joined = "\n".join(values.values())
+        for needle in ("CRC32", "CACCIATORE", "tapephono2026@gmail.com", "VMTAPE 2.2", "1.0.0"):
+            check(needle in joined, f"{language}: required content {needle!r} missing")
 
-        # Every locale must expose all eight manual chapters and twelve privacy chapters.
-        check(all(values.get(f"manual.toc{index}") for index in range(1, 9)), f"{language}: manual TOC incomplete")
+        check(all(values.get(f"manual.s{index}Title") for index in range(1, 9)), f"{language}: manual chapters incomplete")
         check(all(values.get(f"privacy.s{index}Title") for index in range(1, 13)), f"{language}: privacy sections incomplete")
-        check(all(values.get(f"manual.s{index}Title") for index in range(1, 9)), f"{language}: manual section titles incomplete")
+        check(values.get("manual.s7aTitle", "").startswith("7.1 "), f"{language}: 7.1 subsection missing")
+        check(values.get("manual.s7bTitle", "").startswith("7.2 "), f"{language}: 7.2 subsection missing")
+        check(values.get("manual.s7Mode3Title") == "Portable 48k", f"{language}: converter mode must read 'Portable 48k'")
 
-    # Forbidden technical copy ----------------------------------------------
+        # Absolute children claim: no knowingly/intentional qualifier in any locale.
+        qualifiers = (
+            "knowingly",
+            "sciemment",
+            "wissentlich",
+            " knowingly ",
+            "意図的",
+            "의도적",
+            "有意",
+            "刻意",
+            "a sabiendas",
+        )
+        child_claim = values.get("privacy.s10p1", "")
+        bad_qualifiers = [word for word in qualifiers if word.casefold() in child_claim.casefold()]
+        check(not bad_qualifiers, f"{language}: children claim contains a qualifier {bad_qualifiers}")
+
+        # Section 1 names CACCIATORE plainly and avoids controller/representative wording.
+        scope_text = f"{values.get('privacy.s1Title', '')} {values.get('privacy.s1p1', '')}"
+        controller_terms = (
+            "controller",
+            "controler",
+            "控制者",
+            "管理者",
+            "관리자",
+            "responsable",
+            "verantwortlicher",
+            "verantwortlich für",
+            "responsable du traitement",
+        )
+        bad_scope = [term for term in controller_terms if term.casefold() in scope_text.casefold()]
+        check(not bad_scope, f"{language}: section 1 still uses controller wording {bad_scope}")
+        check(values.get("privacy.updatedDate") and values.get("privacy.updatedDate") != values.get("privacy.effectiveDate"), f"{language}: last-updated date is missing or unchanged")
+
+    check("collects no personal information from anyone, including children" in catalog["en"]["privacy.s10p1"], "English children claim is not absolute")
+    check("independently developed and maintained by CACCIATORE" in catalog["en"]["privacy.s1p1"], "English section 1 does not name the independent developer")
+    check("All audio and file processing happens locally on your Mac." in catalog["en"]["privacy.s1p1"], "English section 1 does not state local processing")
+    check(catalog["en"]["privacy.updatedLabel"] == "Last updated" and catalog["en"]["privacy.updatedDate"] == "December 14, 2026", "English last-updated date is wrong")
+    for key, value in catalog["en"].items():
+        if key.startswith("privacy."):
+            check(not re.search(r"\b(?:we|us|our)\b", value, re.IGNORECASE), f"undefined first-person wording in {key}")
+
+    # Regression markers for the reviewed translation corrections.
+    translation_markers = (
+        ("zh-Hans", "home.meta.title", "卡座"),
+        ("zh-Hans", "manual.s5ReadTitle", "查看读数"),
+        ("zh-Hans", "manual.s3TapeNote", "声音特性模型"),
+        ("zh-Hans", "manual.s4MachineTitle", "机芯特性"),
+        ("zh-Hans", "manual.s7Mode3Body", "便携版网格"),
+        ("zh-Hant", "manual.s5ReadTitle", "查看讀數"),
+        ("zh-Hant", "manual.s1OpenBody", "macOS 檔案"),
+        ("ja", "manual.s3SingleTitle", "単一トラック"),
+        ("ja", "manual.s7RemoveTitle", "ライブラリから削除"),
+        ("ja", "manual.s7Mode3Body", "Portable グリッド"),
+        ("ko", "manual.s4Lead", "재생부"),
+        ("ko", "privacy.summary2", "원격 분석"),
+        ("fr", "home.meta.title", "lecteur de bandes virtuel"),
+        ("fr", "manual.s3Tape2", "aigus atténués"),
+        ("fr", "manual.s3EqBody", "volume perçu égalisé"),
+        ("fr", "manual.s7Mode3Body", "grille Portable"),
+        ("fr", "manual.s6ImageBody", "contour progressif"),
+        ("fr", "manual.s6ShellTitle", "Trois boîtiers"),
+        ("fr", "manual.s8SupportBody", "CACCIATORE répond"),
+        ("de", "manual.s2k2Body", "teilen sich ein Bandmodell"),
+        ("de", "manual.s4Lead", "Wiedergabe"),
+        ("de", "manual.s7Mode3Body", "Portable-48-kHz-Raster"),
+        ("de", "manual.s6ColorBody", "automatische Textfarbe"),
+        ("de", "manual.s6ShellBody", "offenen Spulen"),
+        ("es", "manual.s3Tape2", "agudos atenuados"),
+        ("es", "manual.s7Mode3Body", "rejilla Portable"),
+        ("es", "manual.s6ImageBody", "desvanecido perimetral"),
+        ("es", "manual.s6Note", "adaptar este diseño"),
+        ("en", "manual.s3Tape2", "attenuated high end"),
+        ("en", "manual.s6Note", "adapt this design"),
+    )
+    for language, key, needle in translation_markers:
+        check(needle in catalog[language].get(key, ""), f"{language}: corrected wording missing from {key} ({needle!r})")
+
+    forbidden_translation_terms = (
+        ("zh-Hans", "manual.s5ReadTitle", "读取显示"),
+        ("zh-Hans", "manual.s7Mode3Body", "便携网格"),
+        ("zh-Hans", "home.meta.title", "录音机"),
+        ("zh-Hant", "manual.s5ReadTitle", "讀取檢視"),
+        ("zh-Hant", "manual.s1OpenBody", "macOS 文件"),
+        ("ja", "manual.s3SingleTitle", "単一音声"),
+        ("ja", "manual.s7Mode3Body", "ポータブルグリッド"),
+        ("ko", "manual.s4Lead", "이송 장치"),
+        ("ko", "privacy.summary2", "원격 측정"),
+        ("ko", "privacy.s2p2", "원격 측정"),
+        ("fr", "home.meta.title", "platine"),
+        ("fr", "manual.s6ShellTitle", "coques"),
+        ("fr", "manual.s6ShellBody", "coques"),
+        ("fr", "manual.s6ImageBody", "fondu"),
+        ("es", "manual.s3Tape2", "silenciosos"),
+        ("es", "manual.s7Mode3Body", "portátil"),
+        ("es", "manual.s6ImageBody", "difuminado"),
+        ("de", "manual.s4Lead", "Laufwerk"),
+        ("de", "manual.s4SpeedBody", "Laufwerk"),
+        ("de", "manual.s4CrossBody", "Laufwerk"),
+        ("de", "manual.s7Mode3Body", "Resampelt"),
+    )
+    for language, key, needle in forbidden_translation_terms:
+        check(needle not in catalog[language].get(key, ""), f"{language}: stale wording remains in {key} ({needle!r})")
+
+    # Forbidden technical copy and removed marketing language ----------------
     scan_sources = {
         **{page: source for page, source in page_sources.items()},
         "assets/app.js": js,
         "assets/i18n.json": catalog_raw,
         "assets/styles.css": css,
-        "assets/favicon.svg": read_text(ROOT / "assets/favicon.svg"),
+        "assets/favicon.svg": favicon,
+        "README.md": readme,
     }
     banned_hits: list[str] = []
     for label, source in scan_sources.items():
-        banned_hits.extend(banned_token_failures(label, source))
+        banned_hits.extend(content_failures(label, source))
     check(not banned_hits, "forbidden copy found: " + "; ".join(banned_hits[:10]))
-    crc32_occurrences = catalog_raw.count("CRC32")
-    check(crc32_occurrences >= len(LANGUAGES), "the required CRC32 FAQ term is missing from some locales")
-    check("128" not in "".join(scan_sources.values()), "forbidden standalone numeric string 128 is present")
+
+    page_join = "\n".join(page_sources.values())
+    for phrase in FORBIDDEN_PHRASES:
+        check(phrase not in page_join, f"removed phrase is present: {phrase!r}")
+    check("Portable 48k" in page_join, "Portable 48k is missing from the manual")
 
     # External assets, trackers, and offline behavior -----------------------
     known_third_party = (
@@ -432,14 +657,20 @@ def main() -> int:
         "facebook.net",
         "recaptcha",
     )
-    for label, source in scan_sources.items():
-        if "http://www.w3.org/2000/svg" in source:
-            source = source.replace("http://www.w3.org/2000/svg", "")
-        check("http://" not in source and "https://" not in source, f"{label}: contains an external URL")
+    web_sources = {
+        **{page: source for page, source in page_sources.items()},
+        "assets/app.js": js,
+        "assets/i18n.json": catalog_raw,
+        "assets/styles.css": css,
+        "assets/favicon.svg": favicon,
+    }
+    for label, source in web_sources.items():
+        cleaned = source.replace("http://www.w3.org/2000/svg", "")
+        check(not re.search(r"https?://", cleaned), f"{label}: contains an external URL")
         for token in known_third_party:
             check(token not in source.casefold(), f"{label}: known third-party/tracker token {token!r}")
 
-    check("@import" not in css, "CSS uses @import; no external or additional stylesheet loads are allowed")
+    check("@import" not in css, "CSS uses @import; no external stylesheet loads are allowed")
     check(not re.search(r"url\s*\(", css), "CSS references an external resource through url()")
     check(not re.search(r"@font-face\b", css), "CSS embeds a custom font; system fonts only")
     check(css.count("{") == css.count("}"), "CSS braces are not balanced")
@@ -484,7 +715,7 @@ def main() -> int:
         check(not parser.duplicate_ids, f"{page}: duplicate element IDs {parser.duplicate_ids[:5]}")
         check('id="main"' in source, f"{page}: missing main landmark id")
         check('<main id="main">' in source, f"{page}: no main element")
-        check(page_parsers[page].text.count(" ") >= 150, f"{page}: no meaningful English fallback text")
+        check(page_parsers[page].text.count(" ") >= 100, f"{page}: no meaningful English fallback text")
 
         title_match = re.search(r"<title>(.*?)</title>", source, re.DOTALL)
         description_match = re.search(r'<meta name="description" content="([^"]*)">', source)
@@ -526,7 +757,6 @@ def main() -> int:
             check(not canonical.scheme and not canonical.netloc, f"{page}: canonical must not use an unavailable external host")
             check(unquote(canonical.path) == page, f"{page}: canonical should point at this page")
 
-        # Resource tags must be local, present, and allowlisted.
         allowed_links = {
             ("stylesheet", "assets/styles.css"),
             ("icon", "assets/favicon.svg"),
@@ -543,13 +773,15 @@ def main() -> int:
                 check((rel, href) in allowed_links or not href, f"{page}: unexpected link resource {rel!r} {href!r}")
                 if href and not href.startswith("#"):
                     check((ROOT / href).is_file(), f"{page}: linked local file does not exist: {href}")
-            if tag in {"iframe", "object", "embed", "video", "audio", "source"}:
-                errors.append(f"{page}: external media/embed element <{tag}> is not allowed")
+            if tag in {"iframe", "object", "embed", "video", "audio", "source", "img", "svg", "canvas", "picture"}:
+                errors.append(f"{page}: media or decorative element <{tag}> is not allowed")
             if tag == "base":
                 errors.append(f"{page}: <base> is not allowed")
             for attribute_name, attribute_value in attributes.items():
                 if attribute_name.startswith("on"):
                     errors.append(f"{page}: inline event handler {attribute_name} is not allowed")
+                if attribute_name == "style":
+                    errors.append(f"{page}: inline style is not allowed")
                 if attribute_name in {"src", "poster", "action", "formaction"} and attribute_value:
                     if not (attribute_value.startswith("assets/") or attribute_value.startswith("#")):
                         errors.append(f"{page}: unexpected resource attribute {attribute_name}={attribute_value!r}")
@@ -558,15 +790,14 @@ def main() -> int:
             check(not inline, f"{page}: inline script is not allowed")
             check(script_attrs.get("src", "") == "assets/app.js", f"{page}: only local app.js may execute")
 
-        # Every link that leaves the current page carries data-page so the live
-        # language switcher can preserve ?lang on the destination URL.
+        # Cross-page links must carry data-page for language preservation.
         for tag, attributes in parser.tag_records:
             if tag != "a":
                 continue
             href = attributes.get("href", "")
             parts = urlsplit(href)
             destination_path = unquote(parts.path)
-            if destination_path in PAGES and "data-page" not in attributes:
+            if destination_path in PAGES and destination_path != page and "data-page" not in attributes:
                 errors.append(f"{page}: cross-page link without data-page language preservation: {href}")
             if "data-page" in attributes and destination_path and destination_path != attributes["data-page"]:
                 errors.append(f"{page}: data-page does not match href for {href}")
@@ -581,14 +812,24 @@ def main() -> int:
         for select_id, value, text in options:
             check(text == expected_selector_labels.get(value), f"{page}: selector label for {value} is {text!r}")
 
-        # All eight locale pages still need the link-preservation contract in JS;
-        # the raw English fallback remains fully usable if JS fails.
-        if page == "index.html":
-            check('data-page="index"' in source, "index.html: body must expose its page key")
-        if page == "privacy.html":
-            check('data-page="privacy"' in source, "privacy.html: body must expose its page key")
-        if page == "manual.html":
-            check('data-page="manual"' in source, "manual.html: body must expose its page key")
+        body_page_id = {"index.html": "index", "privacy.html": "privacy", "manual.html": "manual"}[page]
+        check(f'data-page="{body_page_id}"' in source, f"{page}: body must expose its page identifier")
+
+        # Minimal visual contract.
+        check("<svg" not in source, f"{page}: inline SVG artwork is not allowed")
+        check("REFERENCE DECK" not in source, f"{page}: removed deck-plate title is present")
+        check("VTL /" not in source, f"{page}: removed VTL deck label is present")
+        bad_classes = sorted(parser.classes & DECORATIVE_CLASSES)
+        check(not bad_classes, f"{page}: removed decorative classes remain: {bad_classes}")
+
+        footer_match = re.search(r'<footer class="site-footer">(.*?)</footer>', source, re.DOTALL)
+        check(bool(footer_match), f"{page}: missing minimal footer")
+        if footer_match:
+            footer_text = normalise_space(re.sub(r"<[^>]+>", " ", footer_match.group(1)))
+            check(FOOTER_LINE in footer_text, f"{page}: footer copyright line is not exact")
+            check(footer_text.count("CACCIATORE") == 1, f"{page}: footer repeats the author name")
+            check(footer_text.count("VirtualTapeLab") == 1, f"{page}: footer repeats the app name")
+            check("analytics" in footer_text.casefold() or "tracking" in footer_text.casefold(), f"{page}: footer no-tracking note is missing")
 
     check(len(set(titles_seen)) == len(PAGES), "page titles are not unique")
     check(len(set(descriptions_seen)) == len(PAGES), "page descriptions are not unique")
@@ -598,9 +839,16 @@ def main() -> int:
     manual_sections = re.findall(r'<section class="manual-section" id="s(\d+)"', page_sources["manual.html"])
     check(legal_sections == [str(index) for index in range(1, 13)], "privacy page must have 12 ordered sections")
     check(manual_sections == [str(index) for index in range(1, 9)], "manual page must have 8 ordered sections")
+    home_source = page_sources["index.html"]
+    home_cards = re.findall(r'<article class="block-card', home_source)
+    check(len(home_cards) == 3, f"home page must have exactly three content blocks, found {len(home_cards)}")
+    check('class="faq"' not in home_source and "<details" not in home_source, "home page must not contain a FAQ section")
+    check(not any(key.startswith("home.faq") for key in reference_keys), "homepage FAQ entries remain in the catalog")
+    check('datetime="2026-12-14"' in page_sources["privacy.html"], "privacy page must show the 2026-12-14 last-updated date")
+    check('data-i18n="privacy.updatedDate"' in page_sources["privacy.html"], "privacy last-updated time must be translatable")
     for page in ("privacy.html", "manual.html"):
         source = page_sources[page]
-        toc_targets = re.findall(r'<a href="#s(\d+)">', source)
+        toc_targets = re.findall(r'<a href="#s(\d+)"', source)
         expected = list(range(1, 13)) if page == "privacy.html" else list(range(1, 9))
         check([int(target) for target in toc_targets] == expected, f"{page}: TOC does not cover every numbered section")
 
@@ -608,36 +856,37 @@ def main() -> int:
     privacy_text = fold(page_parsers["privacy.html"].text)
     manual_text = fold(page_parsers["manual.html"].text)
     required_home = (
-        "virtual tape deck",
-        "archive workstation",
+        "virtualtapelab",
+        "record, play, inspect, and label",
         "macos 14",
         "apple silicon",
         "vmtape 2.2",
-        "designed & built by cacciatore",
-        "data not collected",
+        "1.0.0",
         CONTACT_EMAIL,
-        "privacy, in short",
-        "manual, in order",
-        "requirements at a glance",
-        "quick answers",
+        "manual",
+        "privacy",
+        "support & requirements",
     )
     required_privacy = (
         "privacy policy",
         "december 13, 2026",
+        "last updated",
+        "december 14, 2026",
         "virtualtapelab 1.0.0",
+        "about this policy",
+        "independently developed and maintained by cacciatore",
+        "all audio and file processing happens locally on your mac",
         "data not collected",
         "security-scoped bookmarks",
+        "sandbox",
         "microphone",
         "camera",
         "contacts",
         "location",
-        "network requests",
+        "network",
         "does not delete the .vmtape",
         "uninstall",
-        "5.1.1",
-        "5.1.2",
-        "third-party trackers",
-        "children",
+        "children’s privacy",
         "changes to this policy",
         CONTACT_EMAIL,
         "30 days",
@@ -646,11 +895,16 @@ def main() -> int:
         "requirements and quick start",
         "double-click",
         "vmtape 2.2",
-        "magnetic state, not source pcm",
+        "magnetic state",
+        "preview eq",
+        "loudness-matched preview",
+        "does not play the full original track",
+        "input level",
         "tapephono compatibility",
         "crc32",
         "type i",
         "type ii",
+        "attenuated high end",
         "type iv metal",
         "vintage lo-fi",
         "lzfse",
@@ -670,23 +924,31 @@ def main() -> int:
         "48 khz",
         "m(x)",
         "φ(x)",
-        "particle",
+        "magnetic-domain",
+        "polarity",
         "label studio",
         "side portrait",
         "classic split",
         "full poster",
         "dual wings",
         "retro studio",
-        "10 tracks per side",
+        "10 track",
         "2048 × 900",
         "transparent",
+        "adapt this design",
+        "custom background and accent",
+        "write to tape",
+        "shell and audio do not change",
+        "7.1 batch converter",
+        "7.2 local library",
         "bit-exact",
         "compact",
-        "portable48",
+        "portable 48k",
         "read-only",
-        "offline",
+        "temporary file",
+        "atomically",
         "rescan",
-        "crc32",
+        "reopen it manually",
         CONTACT_EMAIL,
     )
     for label, haystack, needles in (
@@ -696,6 +958,9 @@ def main() -> int:
     ):
         missing = [needle for needle in needles if fold(needle) not in haystack]
         check(not missing, f"{label}: required editorial content missing: {missing}")
+
+    check(manual_text.find("7.1 batch converter") < manual_text.find("7.2 local library"), "manual 7.1 must precede 7.2")
+    check("cell count" not in manual_text and "bit width" not in manual_text, "manual states forbidden cell or bit-width detail")
 
     # No-JS fallbacks: every data-i18n leaf and accessible label is English.
     used_keys: set[str] = set()
@@ -720,7 +985,10 @@ def main() -> int:
         used_keys.add(f"{PAGE_IDS[page]}.meta.title")
         used_keys.add(f"{PAGE_IDS[page]}.meta.description")
     check(not fallback_mismatches, "English fallback mismatches: " + "; ".join(fallback_mismatches[:8]))
-    check(used_keys == reference_keys, f"translated key usage mismatch; unused={sorted(reference_keys - used_keys)[:6]} unknown={sorted(used_keys - reference_keys)[:6]}")
+    check(
+        used_keys == reference_keys,
+        f"translated entry usage mismatch; unused={sorted(reference_keys - used_keys)[:6]} unknown={sorted(used_keys - reference_keys)[:6]}",
+    )
 
     # Internal link and anchor integrity ------------------------------------
     all_ids = {page: set(parser.ids) for page, parser in page_parsers.items()}
@@ -754,12 +1022,10 @@ def main() -> int:
                 if unquote(parts.fragment) not in all_ids[target_page]:
                     broken_links.append(f"{page}: missing anchor #{parts.fragment} in {target_page}")
     check(not broken_links, "broken links or anchors: " + "; ".join(broken_links[:10]))
-    check(anchor_count >= 20, "too few internal anchor links were found")
-    check(link_count >= 30, "too few internal links were found")
-    if "http://" in " ".join(parser.text for parser in page_parsers.values()) or "https://" in " ".join(
-        parser.text for parser in page_parsers.values()
-    ):
-        errors.append("a visible HTTP(S) URL appears in page copy; only the mailto address is allowed")
+    check(anchor_count >= 15, "too few internal anchor links were found")
+    check(link_count >= 20, "too few internal links were found")
+    visible_text = " ".join(parser.text for parser in page_parsers.values())
+    check(not re.search(r"https?://", visible_text), "a visible HTTP(S) URL appears in page copy")
 
     # Language-switch implementation contract -------------------------------
     required_js = {
@@ -794,6 +1060,22 @@ def main() -> int:
     check(css.count("@media (max-width:") >= 2, "responsive breakpoints are missing")
     check("@media (prefers-reduced-motion: reduce)" in css, "reduced-motion handling is missing")
     check("@media print" in css, "print styles are missing")
+    check("scroll-behavior: smooth" in css, "smooth scrolling is missing")
+    check("overflow-x: hidden" not in css, "horizontal overflow must be fixed at the source, not hidden")
+    check("-apple-system" in css and "ui-monospace" in css, "system sans-serif and monospace stacks are required")
+
+    check("@keyframes" not in css, "CSS must not define keyframes")
+    check(not re.search(r"\banimation\b|\banimate\b|\btransition\b", css), "CSS must not animate or transition")
+    check("hero" not in css.casefold(), "removed hero styling remains in CSS")
+    check("deck-plate" not in css and "cassette-reel" not in css, "removed deck/reel styling remains in CSS")
+    check("control-strip" not in css and "field-visual" not in css and "particle-array" not in css, "removed inspector mock styling remains in CSS")
+    check("label-visual" not in css and "label-swatch" not in css, "removed label-mock styling remains in CSS")
+    check("apple-note" not in css and "spec-strip" not in css and "closing-banner" not in css, "removed banner styling remains in CSS")
+
+    html_classes = set().union(*(parser.classes for parser in page_parsers.values()))
+    css_classes = set(re.findall(r"\.([A-Za-z][A-Za-z0-9_-]*)", css))
+    dead_classes = sorted(css_classes - html_classes)
+    check(not dead_classes, f"CSS contains classes not used in any page: {dead_classes[:10]}")
 
     variables = dict(re.findall(r"--([a-zA-Z0-9-]+):\s*(#[0-9a-fA-F]{6});", css))
     contrast_pairs = (
@@ -812,9 +1094,26 @@ def main() -> int:
         else:
             errors.append(f"cannot assess contrast pair {foreground}/{background}: CSS variable missing")
 
-    # JavaScript must keep a complete English fallback when its catalog is absent.
     check('catalog["en"]' in js or "catalog[DEFAULT_LANGUAGE]" in js, "JS missing English catalog fallback")
-    check('document.documentElement.lang = language' in js, "JS must update html lang live")
+    check("document.documentElement.lang = language" in js, "JS must update html lang live")
+
+    # Browser captures -------------------------------------------------------
+    capture_hashes: set[str] = set()
+    for name, (width, height, exact_height) in SCREENSHOTS.items():
+        path = ROOT / name
+        size = png_size(path)
+        check(size is not None, f"{name}: not a valid PNG file")
+        if size is None:
+            continue
+        actual_width, actual_height = size
+        check(actual_width == width, f"{name}: width is {actual_width}, expected {width}")
+        if exact_height:
+            check(actual_height == height, f"{name}: height is {actual_height}, expected {height}")
+        else:
+            check(actual_height >= height, f"{name}: full-page height is only {actual_height}")
+        check(path.stat().st_size >= 15_000, f"{name}: file is too small to be a real page capture")
+        capture_hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
+    check(len(capture_hashes) == len(SCREENSHOTS), "screenshot captures are not all distinct")
 
     # Summary ---------------------------------------------------------------
     word_counts = {}
@@ -826,17 +1125,19 @@ def main() -> int:
     total_values = len(LANGUAGES) * len(reference_keys)
     total_bytes = sum(path.stat().st_size for path in ROOT.rglob("*") if path.is_file())
 
-    print("PASS  files               required pages, assets, README and .nojekyll present")
-    print(f"PASS  translations        {len(LANGUAGES)} languages, {len(reference_keys)} keys, {total_values} complete values")
+    print("PASS  files               required pages, assets, README, captures and .nojekyll present")
+    print(f"PASS  translations        {len(LANGUAGES)} languages, {len(reference_keys)} entries, {total_values} complete values")
     print("PASS  fallback            every visible translatable leaf has matching English markup")
     print(f"PASS  links               {link_count} internal links, {anchor_count} resolved anchors, only one mailto address")
-    print(f"PASS  offline assets      no external scripts/styles/fonts/resources; local CSP and one local JSON fetch")
-    print(f"PASS  forbidden copy      0 banned matches across HTML, JS, CSS, SVG and all catalogs (CRC32 is the sole required exception)")
-    print(f"PASS  language switching  ?lang → storage → browser, live text/meta/html-language updates, no reload")
+    print("PASS  offline assets      no external scripts/styles/fonts/resources; local CSP and one local JSON fetch")
+    print("PASS  forbidden copy      0 banned matches across HTML, JS, CSS, SVG, README and all catalogs (CRC32 is the sole exception)")
+    print("PASS  language switching  ?lang -> storage -> browser, live text/meta/html-language updates, no reload")
     print("PASS  SEO                 unique English titles/descriptions, canonical, Open Graph, Twitter card, mobile viewport")
-    print("PASS  accessibility       skip link, landmarks, single h1, focus styles, ≥4.5:1 core contrast")
-    print("PASS  legal/manual        privacy 12 sections; manual 8 sections with working TOC anchors")
-    print(f"PASS  responsive design   fixed navigation, mobile breakpoints, reduced motion, print stylesheet")
+    print("PASS  accessibility       skip link, landmarks, single h1, focus styles, >=4.5:1 core contrast")
+    print("PASS  structure           privacy 12 sections; manual 8 sections plus 7.1/7.2; complete TOC anchors")
+    print("PASS  visuals             no inline SVG, no decorative mock classes, no keyframes or animation, no dead CSS classes")
+    print("PASS  responsive design   fixed navigation, 1440/390 rules, reduced motion, print stylesheet")
+    print("PASS  captures            three 1440 px Chinese desktop captures and one 390 px mobile capture")
     print(f"PASS  budget              {total_bytes:,} bytes on disk")
     print()
     print("Per-language copy volume (space-split tokens / characters)")

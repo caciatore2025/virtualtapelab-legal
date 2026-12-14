@@ -1,55 +1,61 @@
-# VirtualTapeLab — Legal & Support
+# VirtualTapeLab — Support & Documentation
 
-Static legal and support pages for **VirtualTapeLab 1.0.0**, designed and built by
-**CACCIATORE**. The site is self-contained: no remote fonts, third-party scripts,
-analytics, advertising, tracker pixels, CDNs, or cookies.
+Static support, privacy, and manual pages for **VirtualTapeLab 1.0.0** by
+**CACCIATORE**. The site is self-contained: system fonts, local CSS and
+JavaScript, a local language catalog, and a local favicon. It loads no remote
+fonts, scripts, images, analytics, advertising, trackers, or cookies.
 
 ## Pages
 
 | File | Contents |
 | --- | --- |
-| `index.html` | Product overview, privacy/manual entry cards, requirements, support contact, short FAQ |
-| `privacy.html` | 12-section privacy policy effective 2026-12-13 |
-| `manual.html` | 8-chapter user manual with clickable contents and fixed anchors |
-| `assets/styles.css` | Dark matte VTL theme with Braun orange (`#EB6A1B`), responsive layout, print theme |
-| `assets/app.js` | Dependency-free language resolution and live DOM localization |
+| `index.html` | App identity, one-sentence summary, and exactly three Manual / Privacy / Support blocks |
+| `privacy.html` | 12-section privacy policy, effective 2026-12-13, last updated 2026-12-14 |
+| `manual.html` | 8-chapter manual with a linked table of contents |
+| `assets/styles.css` | Restrained dark theme, system sans-serif and monospace, responsive and print rules |
+| `assets/app.js` | Local language resolution and live text updates |
 | `assets/i18n.json` | Complete copy for all eight languages |
-| `assets/favicon.svg` | Local inline-style SVG favicon |
-| `scripts/validate_site.py` | Release gate for translations, copy policy, links, assets, SEO, and accessibility basics |
+| `assets/favicon.svg` | Local favicon |
+| `scripts/validate_site.py` | Release checks for copy, translations, links, assets, and layout policy |
+| `screenshots/` | Browser captures listed below |
 
 ## Languages
 
-The interface and all three documents are translated into:
+The site is translated into `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `fr`, `de`,
+and `es`. All eight locales have the same **227 entries** — 1,816 localized
+values in total. The selector keeps the same labels on every page:
 
-`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `fr`, `de`, `es`
-
-Every locale has the same **281 keys** (2,248 localized values in total). The
-native selector always shows the chosen language next to the literal
-` / Language` suffix; English reads just `Language`, as specified.
+- `Language`
+- `简体中文 / Language`
+- `繁體中文 / Language`
+- `日本語 / Language`
+- `한국어 / Language`
+- `Français / Language`
+- `Deutsch / Language`
+- `Español / Language`
 
 Language resolution is:
 
-1. valid `?lang=` query parameter;
-2. saved local preference in `localStorage`;
-3. browser language (`navigator.languages` / `navigator.language`);
-4. English fallback.
+1. a valid `?lang=` query parameter;
+2. the saved `localStorage` choice;
+3. the browser language list;
+4. English.
 
-Switching updates the document language, page title, description, Open Graph
-metadata, navigation, and body copy without a reload. Links between the three
-pages keep the current language. The complete English copy is also present in
-the raw HTML, so the site remains readable and complete with JavaScript off.
+Switching updates the document language, title, description, social metadata,
+navigation, and body copy without a reload. Links between Home, Privacy, and
+Manual keep the current language. The full English copy is present in the raw
+HTML, so the pages remain readable with JavaScript disabled.
 
 ## Preview locally
 
-Language switching loads `assets/i18n.json` with a same-origin fetch, so use a
-local HTTP server rather than opening the pages directly through `file://`:
+The catalog is loaded with a same-origin `fetch`, so use a local server:
 
 ```bash
 cd virtualtapelab-legal
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/`.
+Open `http://localhost:8000/`.
 
 ## Validate
 
@@ -57,46 +63,65 @@ Then open `http://localhost:8000/`.
 python3 scripts/validate_site.py
 ```
 
-The validator prints a pass/fail summary and copy-count table. It checks:
+The validator checks:
 
-- all eight locales have identical, non-empty key sets;
-- every `data-i18n` English no-JS fallback matches the English catalog;
-- forbidden implementation vocabulary and numeric counts;
-- no external resources, third-party trackers, remote fonts, or unsafe JS;
-- all local links, page files, and fragment anchors resolve;
-- required privacy/manual sections and editorial content;
-- fixed navigation, eight-option language selector, language precedence, and
-  no-reload switching contract;
-- SEO/security metadata, canonical links, and CSP;
-- responsive breakpoints, reduced-motion and print rules, and core text contrast;
+- all eight locales have identical, non-empty entry sets;
+- every `data-i18n` English fallback matches `assets/i18n.json`;
+- the home page has exactly three content blocks and no FAQ section;
+- forbidden implementation vocabulary and numeric tokens are absent;
+- no decorative cassette, reel, field-plot, or label-mock markup or classes;
+- no `@keyframes`, animation, custom fonts, external URLs, or third-party code;
+- local links and fragment anchors resolve;
+- privacy has 12 ordered sections and the manual has 8, including 7.1 and 7.2;
+- the privacy page carries effective and last-updated dates;
+- the selector labels, URL/storage/browser precedence, and no-reload contract;
+- SEO/security metadata, canonical links, CSP, and one local catalog fetch;
+- responsive breakpoints, print and reduced-motion rules, and core contrast;
 - JavaScript syntax with `node --check` when Node.js is available.
 
-The copy audit deliberately allows the required product term **CRC32** in the
-manual's integrity-check and FAQ copy. It contains no other occurrence of the
-forbidden numeric strings; all cell counts, block sizes, bit widths other than
-the specified 24-bit WAV export, and internal implementation names are absent.
+## Browser captures
 
-## Offline and privacy posture
+The screenshots in `screenshots/` were captured from the running site in
+headless Google Chrome after switching the interface to Simplified Chinese. They
+are real browser captures, not mock-ups:
 
-- No third-party network requests. The only `fetch` reads the local i18n
-  catalog.
-- System font stacks only; no web fonts.
-- No cookies, analytics, pixels, telemetry, or advertising.
-- A strict same-origin Content Security Policy is set in every page.
-- The only outbound link is the `mailto:tapephono2026@gmail.com` support address.
-- The app it documents is itself local-only; the policy is written for the
-  VirtualTapeLab 1.0.0 implementation and Apple App Review Guidelines 5.1.1 and
-  5.1.2.
+| File | Viewport |
+| --- | --- |
+| `simplified-home-zh.png` | 1440 × 900 desktop viewport |
+| `simplified-privacy-zh.png` | 1440 px wide desktop, full page |
+| `simplified-manual-zh.png` | 1440 px wide desktop, full page |
+| `mobile-home-zh.png` | 390 × 844 mobile viewport |
 
-## Deployment notes
+The mobile run also verifies that the home, privacy, and manual pages have no
+horizontal overflow at 390 px. To reproduce the desktop captures:
 
-This directory has no Git remote and nothing has been committed or pushed. It is
-ready to become a GitHub Pages/static host root later. `.nojekyll` is present.
+```bash
+python3 -m http.server 8000
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --window-size=1440,900 \
+  --virtual-time-budget=3000 \
+  --screenshot=screenshots/simplified-home-zh.png \
+  "http://localhost:8000/index.html?lang=zh-Hans"
+```
 
-Canonical links are intentionally relative because no deployment hostname was
-provided. Once the final URL is known, replace them with absolute canonical URLs
-and add locale `hreflang` alternates if the host will expose one URL per
-language. The current pages still provide correct English titles, descriptions,
-Open Graph/Twitter metadata, and a per-page canonical reference.
+For the full-page privacy and manual captures, use Chrome DevTools Protocol
+`Page.captureScreenshot` with `captureBeyondViewport` enabled, or the browser
+tooling of your choice. If the host blocks Chrome's sandbox, add
+`--no-sandbox` for this local preview only.
 
-© 2026 CACCIATORE. Contact: <tapephono2026@gmail.com>.
+## Copy and asset policy
+
+- The privacy policy states **Data Not Collected** and documents local-only
+  processing, the App Sandbox, security-scoped bookmarks, local settings and
+  history, deletion behavior, children's privacy, policy changes, and contact.
+- The manual uses the current product terms: **VMTAPE 2.2**, **Portable 48k**,
+  **Bit-Exact**, **Compact**, and **CRC32**.
+- Only `CRC32` may contain the digit pair commonly used in internal counts.
+- The only outbound link is the support address `tapephono2026@gmail.com`.
+
+## Deployment
+
+Public repository and GitHub Pages site:
+<https://caciatore2025.github.io/virtualtapelab-legal/>
+
+© 2026 CACCIATORE · VirtualTapeLab 1.0.0
