@@ -29,6 +29,138 @@ PAGE_IDS = {"index.html": "home", "privacy.html": "privacy", "manual.html": "man
 LANGUAGES = ("en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "de", "es")
 CONTACT_EMAIL = "tapephono2026@gmail.com"
 FOOTER_LINE = "© 2026 CACCIATORE · VirtualTapeLab 1.0.0"
+POLICY_VERSION = "1.1"
+PRIVACY_EFFECTIVE_ON = "2026-12-13"
+PRIVACY_UPDATED_ON = "2026-12-16"
+PRIVACY_STRUCTURAL_CANONICAL = '<link rel="canonical" href="privacy.html">'
+PRIVACY_UPDATED_DATES = {
+    "en": "December 16, 2026",
+    "zh-Hans": "2026年12月16日",
+    "zh-Hant": "2026年12月16日",
+    "ja": "2026年12月16日",
+    "ko": "2026년 12월 16일",
+    "fr": "16 décembre 2026",
+    "de": "16. Dezember 2026",
+    "es": "16 de diciembre de 2026",
+}
+PRIVACY_EFFECTIVE_DATES = {
+    "en": "December 13, 2026",
+    "zh-Hans": "2026年12月13日",
+    "zh-Hant": "2026年12月13日",
+    "ja": "2026年12月13日",
+    "ko": "2026년 12월 13일",
+    "fr": "13 décembre 2026",
+    "de": "13. Dezember 2026",
+    "es": "13 de diciembre de 2026",
+}
+PRIVACY_POLICY_VERSION_LABELS = {
+    "en": "Policy version",
+    "zh-Hans": "政策版本",
+    "zh-Hant": "政策版本",
+    "ja": "ポリシーバージョン",
+    "ko": "방침 버전",
+    "fr": "Version de la politique",
+    "de": "Richtlinienversion",
+    "es": "Versión de la política",
+}
+PRIVACY_DATA_NOT_COLLECTED_MARKERS = {
+    "en": "Data Not Collected",
+    "zh-Hans": "未收集数据",
+    "zh-Hant": "未收集資料",
+    "ja": "データは収集されません",
+    "ko": "데이터 수집 안 함",
+    "fr": "Aucune donnée collectée",
+    "de": "Keine Daten erfasst",
+    "es": "No se recopilan datos",
+}
+PRIVACY_IDENTIFIER_BLACKLIST = (
+    "hmac",
+    "sha-256",
+    "sha256",
+    "cryptokit",
+    "xor",
+    "obfuscat",
+    "tapefamily",
+    "vtl_pro_unlock",
+    "ubiquity-kvstore",
+    "keychain-access-groups",
+    "originaltransactionid",
+    "6c9d7eb3ade3030a",
+    "tapephono",
+    "shared key",
+    "signature",
+    "canonical",
+    "json",
+    "fingerprint",
+    "schema v1",
+    "ksecusedataprotectionkeychain",
+    "nsubiquitouskeyvaluestore",
+    "ksecattraccessgroup",
+    "team id",
+    "com.cacciatore.tapefamily.pro",
+    "com.apple.security",
+    "com.apple.developer",
+)
+PRIVACY_REMOVED_ABSOLUTES = (
+    "runs entirely on your mac",
+    "no developer server for storage, sync",
+    "no sync",
+    "no network access",
+)
+PRIVACY_OLD_SUMMARY2 = {
+    "en": "No account, developer server, analytics, advertising, telemetry, or third-party crash reporting.",
+    "zh-Hans": "没有账号、开发者服务器、分析、广告、遥测或第三方崩溃报告。",
+    "zh-Hant": "沒有帳號、開發者伺服器、分析、廣告、遙測或第三方當機報告。",
+    "ja": "アカウント、開発者サーバー、分析、広告、テレメトリー、第三者のクラッシュレポートはありません。",
+    "ko": "계정, 개발자 서버, 분석, 광고, 원격 분석, 타사 충돌 보고가 없습니다.",
+    "fr": "Aucun compte, serveur développeur, outil d’analyse, publicité, télémétrie ni rapport de plantage tiers.",
+    "de": "Kein Konto, kein Entwicklerserver, keine Analyse, keine Werbung, keine Telemetrie, keine Absturzberichte Dritter.",
+    "es": "Sin cuenta, servidor del desarrollador, analíticas, publicidad, telemetría ni informes de fallos de terceros.",
+}
+HOME_PRIVACY_REMOVED_ABSOLUTES = {
+    "en": "all processing",
+    "zh-Hans": "所有处理",
+    "zh-Hant": "所有處理",
+    "ja": "処理はすべて",
+    "ko": "모든 처리",
+    "fr": "tout le traitement",
+    "de": "gesamte verarbeitung",
+    "es": "todo el procesamiento",
+}
+HOME_PRIVACY_REQUIRED_MARKERS = {
+    "en": (
+        "Core recording, playback, and tape-library work stays local",
+        "optional Pro and iCloud features are handled by Apple",
+    ),
+    "zh-Hans": (
+        "录音、播放和磁带资料库等核心功能保留在本地",
+        "可选的 Pro 和 iCloud 功能由 Apple 处理",
+    ),
+    "zh-Hant": (
+        "錄音、播放與磁帶資料庫等核心功能保留在本機",
+        "可選的 Pro 與 iCloud 功能由 Apple 處理",
+    ),
+    "ja": (
+        "録音、再生、テープライブラリなどの基本機能はローカルで動作し",
+        "Pro と iCloud のオプション機能は Apple が処理します",
+    ),
+    "ko": (
+        "녹음, 재생, 테이프 라이브러리 등 핵심 작업은 로컬에서 이루어지며",
+        "선택적인 Pro와 iCloud 기능은 Apple이 처리합니다",
+    ),
+    "fr": (
+        "Les fonctions essentielles d’enregistrement, de lecture et de bibliothèque de bandes restent locales",
+        "les fonctions Pro et iCloud facultatives sont gérées par Apple",
+    ),
+    "de": (
+        "Die Kernfunktionen Aufnahme, Wiedergabe und Kassettenbibliothek bleiben lokal",
+        "optionale Pro- und iCloud-Funktionen werden von Apple abgewickelt",
+    ),
+    "es": (
+        "Las funciones principales de grabación, reproducción y biblioteca de cintas se mantienen locales",
+        "las funciones opcionales de Pro e iCloud las gestiona Apple",
+    ),
+}
 REQUIRED_FILES = (
     "index.html",
     "privacy.html",
@@ -422,7 +554,7 @@ def main() -> int:
     check("VTL" in favicon, "favicon must carry the VTL wordmark")
     check(not re.search(r"cassette|reel|deck|<circle", favicon, re.IGNORECASE), "favicon must not contain cassette, reel, deck, or circular artwork")
     check(len(favicon.encode("utf-8")) < 1200, "favicon should be a simple local wordmark")
-    check("227" in readme and "screenshots" in readme, "README must state the 227-entry catalog and screenshot notes")
+    check("screenshots" in readme, "README must contain screenshot notes")
 
     # Translation catalog ----------------------------------------------------
     check(isinstance(catalog, dict), "i18n catalog must be a JSON object")
@@ -436,6 +568,7 @@ def main() -> int:
 
     reference_language = "en"
     reference_keys = set(catalog.get(reference_language, {}).keys())
+    check(f"**{len(reference_keys)} entries**" in readme, "README must state the catalog entry count")
     check(len(reference_keys) >= 200, f"English catalog is unexpectedly small ({len(reference_keys)} entries)")
 
     for language in LANGUAGES:
@@ -548,11 +681,27 @@ def main() -> int:
         bad_scope = [term for term in controller_terms if term.casefold() in scope_text.casefold()]
         check(not bad_scope, f"{language}: section 1 still uses controller wording {bad_scope}")
         check(values.get("privacy.updatedDate") and values.get("privacy.updatedDate") != values.get("privacy.effectiveDate"), f"{language}: last-updated date is missing or unchanged")
+        check(values.get("privacy.updatedDate") == PRIVACY_UPDATED_DATES[language], f"{language}: privacy last-updated date must be localized 2026-12-16")
+        check(values.get("privacy.effectiveDate") == PRIVACY_EFFECTIVE_DATES[language], f"{language}: privacy effective date must stay 2026-12-13")
+        check(values.get("privacy.policyVersionLabel") == PRIVACY_POLICY_VERSION_LABELS[language], f"{language}: policy version label is wrong")
+        check(values.get("privacy.policyVersionValue") == POLICY_VERSION, f"{language}: privacy policy version must be 1.1")
+        check(POLICY_VERSION in values.get("privacy.meta.title", ""), f"{language}: privacy meta title does not name policy 1.1")
+        check("VirtualTapeLab 1.0.0" in values.get("privacy.meta.title", ""), f"{language}: privacy meta title must keep VirtualTapeLab 1.0.0")
+        check(POLICY_VERSION in values.get("privacy.meta.description", ""), f"{language}: privacy meta description does not name policy 1.1")
+        check(values.get("privacy.versionValue") == "VirtualTapeLab 1.0.0", f"{language}: privacy app version row must stay VirtualTapeLab 1.0.0")
+        check(
+            PRIVACY_DATA_NOT_COLLECTED_MARKERS[language]
+            in " ".join(
+                values.get(key, "")
+                for key in ("privacy.summary1", "privacy.s2p1", "privacy.s2p3")
+            ),
+            f"{language}: Data Not Collected wording is missing",
+        )
 
     check("collects no personal information from anyone, including children" in catalog["en"]["privacy.s10p1"], "English children claim is not absolute")
     check("independently developed and maintained by CACCIATORE" in catalog["en"]["privacy.s1p1"], "English section 1 does not name the independent developer")
     check("All audio and file processing happens locally on your Mac." in catalog["en"]["privacy.s1p1"], "English section 1 does not state local processing")
-    check(catalog["en"]["privacy.updatedLabel"] == "Last updated" and catalog["en"]["privacy.updatedDate"] == "December 14, 2026", "English last-updated date is wrong")
+    check(catalog["en"]["privacy.updatedLabel"] == "Last updated" and catalog["en"]["privacy.updatedDate"] == "December 16, 2026", "English last-updated date is wrong")
     for key, value in catalog["en"].items():
         if key.startswith("privacy."):
             check(not re.search(r"\b(?:we|us|our)\b", value, re.IGNORECASE), f"undefined first-person wording in {key}")
@@ -637,6 +786,236 @@ def main() -> int:
     for phrase in FORBIDDEN_PHRASES:
         check(phrase not in page_join, f"removed phrase is present: {phrase!r}")
     check("Portable 48k" in page_join, "Portable 48k is missing from the manual")
+
+    # Privacy policy contract: policy 1.1 and Apple IAP/iCloud disclosure -------
+    privacy_source = page_sources["privacy.html"]
+    privacy_values = {
+        language: "\n".join(
+            value
+            for key, value in catalog.get(language, {}).items()
+            if key.startswith("privacy.") and isinstance(value, str)
+        )
+        for language in LANGUAGES
+    }
+
+    masked_support_email_count = privacy_source.count(CONTACT_EMAIL)
+    privacy_without_email = privacy_source.replace(CONTACT_EMAIL, "[approved support address]")
+    check(
+        privacy_without_email.count(PRIVACY_STRUCTURAL_CANONICAL) == 1,
+        "privacy page must keep its single structural canonical link",
+    )
+    # The required SEO canonical tag contains the blacklisted word "canonical".
+    # It is structural markup, not policy copy, so only the exact tag is removed.
+    privacy_scan_sources = {
+        "privacy.html": privacy_without_email.replace(PRIVACY_STRUCTURAL_CANONICAL, ""),
+    }
+    for language, values_text in privacy_values.items():
+        masked_support_email_count += values_text.count(CONTACT_EMAIL)
+        privacy_scan_sources[f"assets/i18n.json:{language}:privacy.*"] = values_text.replace(
+            CONTACT_EMAIL, "[approved support address]"
+        )
+
+    privacy_identifier_hits: list[str] = []
+    privacy_trial_hits: list[str] = []
+    privacy_absolute_hits: list[str] = []
+    trial_patterns = (
+        re.compile(r"\btrials?\b", re.IGNORECASE),
+        re.compile(r"试用|試用|体験版|체험판"),
+    )
+    for label, source in privacy_scan_sources.items():
+        folded = source.casefold()
+        privacy_identifier_hits.extend(
+            f"{label}: {term}" for term in PRIVACY_IDENTIFIER_BLACKLIST if term in folded
+        )
+        privacy_absolute_hits.extend(
+            f"{label}: {phrase}" for phrase in PRIVACY_REMOVED_ABSOLUTES if phrase in folded
+        )
+        for pattern in trial_patterns:
+            privacy_trial_hits.extend(f"{label}: {match.group(0)}" for match in pattern.finditer(source))
+    check(
+        not privacy_identifier_hits,
+        "privacy copy mentions internal identifiers or crypto terms: "
+        + "; ".join(privacy_identifier_hits[:12]),
+    )
+    check(
+        not privacy_absolute_hits,
+        "privacy copy keeps removed absolute claims: " + "; ".join(privacy_absolute_hits[:8]),
+    )
+    check(not privacy_trial_hits, "privacy copy offers a trial: " + "; ".join(privacy_trial_hits[:8]))
+
+    check(
+        privacy_source.count(f'datetime="{PRIVACY_EFFECTIVE_ON}"') == 1,
+        f"privacy effective date must stay {PRIVACY_EFFECTIVE_ON}",
+    )
+    check(
+        f'datetime="{PRIVACY_UPDATED_ON}"' in privacy_source,
+        f"privacy last-updated date must use {PRIVACY_UPDATED_ON}",
+    )
+    check(
+        'data-i18n="privacy.policyVersionLabel"' in privacy_source
+        and 'data-i18n="privacy.policyVersionValue"' in privacy_source,
+        "privacy page must show the localized policy version row",
+    )
+    check(
+        f'data-i18n="privacy.policyVersionValue">{POLICY_VERSION}<' in privacy_source,
+        f"privacy policy version fallback must be {POLICY_VERSION}",
+    )
+
+    privacy_content_markers = (
+        ("en", "privacy.summary4", "one-time Pro purchase"),
+        ("en", "privacy.summary4", "iCloud"),
+        ("en", "privacy.s2p3", "Restore Purchases"),
+        ("en", "privacy.s4p2", "never uploaded or synced to iCloud"),
+        ("en", "privacy.s4p3", "non-personal purchased Pro status"),
+        ("en", "privacy.s4p3", "compatible apps from the same developer"),
+        ("en", "privacy.s4p3", "iCloud Keychain"),
+        ("en", "privacy.s5p3", "Apple’s privacy policy"),
+        ("en", "privacy.s8p3", "developer keeps no copy"),
+        ("zh-Hans", "privacy.summary4", "一次性 Pro 购买"),
+        ("zh-Hans", "privacy.summary4", "iCloud"),
+        ("zh-Hans", "privacy.s2p3", "恢复购买"),
+        ("zh-Hans", "privacy.s4p2", "绝不会被上传或同步到 iCloud"),
+        ("zh-Hans", "privacy.s4p3", "非个人性质"),
+        ("zh-Hans", "privacy.s4p3", "同一开发者提供的兼容应用"),
+        ("zh-Hans", "privacy.s5p3", "Apple 隐私政策"),
+        ("zh-Hant", "privacy.summary4", "一次性 Pro 購買"),
+        ("zh-Hant", "privacy.summary4", "iCloud"),
+        ("zh-Hant", "privacy.s2p3", "回復購買"),
+        ("zh-Hant", "privacy.s4p2", "絕不會被上傳或同步到 iCloud"),
+        ("zh-Hant", "privacy.s4p3", "非個人性質"),
+        ("zh-Hant", "privacy.s4p3", "同一開發者提供的相容應用程式"),
+        ("zh-Hant", "privacy.s5p3", "Apple 隱私權政策"),
+        ("ja", "privacy.summary4", "買い切り"),
+        ("ja", "privacy.summary4", "iCloud"),
+        ("ja", "privacy.s2p3", "購入を復元"),
+        ("ja", "privacy.s4p2", "iCloud や外部サーバーにアップロードまたは同期されることは一切ありません"),
+        ("ja", "privacy.s4p3", "個人情報を含まない"),
+        ("ja", "privacy.s4p3", "同じ開発者による互換アプリ"),
+        ("ja", "privacy.s4p3", "iCloud キーチェーン"),
+        ("ja", "privacy.s5p3", "Apple のプライバシーポリシー"),
+        ("ko", "privacy.summary4", "일회성"),
+        ("ko", "privacy.summary4", "iCloud"),
+        ("ko", "privacy.s2p3", "구매 복원"),
+        ("ko", "privacy.s4p2", "iCloud나 외부 서버에 업로드되거나 동기화되는 일은 없습니다"),
+        ("ko", "privacy.s4p3", "개인 정보가 포함되지 않은"),
+        ("ko", "privacy.s4p3", "같은 개발자의 호환 앱"),
+        ("ko", "privacy.s4p3", "iCloud 키체인"),
+        ("ko", "privacy.s5p3", "Apple의 개인정보 보호정책"),
+        ("fr", "privacy.summary4", "achat unique"),
+        ("fr", "privacy.s2p3", "Restaurer les achats"),
+        ("fr", "privacy.s4p2", "téléversés ni synchronisés vers iCloud"),
+        ("fr", "privacy.s4p3", "non personnel"),
+        ("fr", "privacy.s4p3", "applications compatibles du même développeur"),
+        ("fr", "privacy.s4p3", "Trousseau iCloud"),
+        ("fr", "privacy.s5p3", "politique de confidentialité d’Apple"),
+        ("de", "privacy.summary4", "einmalige Pro-Kauf"),
+        ("de", "privacy.s2p3", "Käufe wiederherstellen"),
+        ("de", "privacy.s4p2", "hochgeladen oder synchronisiert"),
+        ("de", "privacy.s4p3", "nicht personenbezogen"),
+        ("de", "privacy.s4p3", "kompatiblen Apps desselben Entwicklers"),
+        ("de", "privacy.s4p3", "iCloud-Schlüsselbund"),
+        ("de", "privacy.s5p3", "Apples Datenschutzrichtlinie"),
+        ("es", "privacy.summary4", "compra única"),
+        ("es", "privacy.s2p3", "Restaurar compras"),
+        ("es", "privacy.s4p2", "Nunca se suben ni se sincronizan con iCloud"),
+        ("es", "privacy.s4p3", "no personal"),
+        ("es", "privacy.s4p3", "apps compatibles del mismo desarrollador"),
+        ("es", "privacy.s4p3", "Llavero de iCloud"),
+        ("es", "privacy.s5p3", "política de privacidad de Apple"),
+    )
+    for language, key, needle in privacy_content_markers:
+        check(needle in catalog[language].get(key, ""), f"{language}: privacy policy missing new content in {key} ({needle!r})")
+
+    privacy_s5p3_markers = {
+        "en": (
+            "App Store system services",
+            "Pro product information",
+            "entitlement checks",
+            "related diagnostics",
+            "The app itself makes no developer network requests",
+        ),
+        "zh-Hans": (
+            "App Store 系统服务",
+            "Pro 产品信息",
+            "权益检查",
+            "相关诊断信息",
+            "应用本身不会发起开发者网络请求",
+        ),
+        "zh-Hant": (
+            "App Store 系統服務",
+            "Pro 產品資訊",
+            "權益檢查",
+            "相關診斷",
+            "應用程式本身不會發出開發者網路請求",
+        ),
+        "ja": (
+            "App Store システムサービス",
+            "Pro 製品の情報",
+            "権利の確認",
+            "関連する診断",
+            "アプリ自体は開発者へのネットワークリクエストを行いません",
+        ),
+        "ko": (
+            "App Store 시스템 서비스",
+            "Pro 제품 정보",
+            "권한 확인",
+            "관련 진단",
+            "앱 자체는 개발자에게 네트워크 요청을 보내지 않습니다",
+        ),
+        "fr": (
+            "services système de l’App Store",
+            "informations sur les produits Pro",
+            "vérification des droits",
+            "diagnostics associés",
+            "elle-même n’adresse aucune requête réseau au développeur",
+        ),
+        "de": (
+            "Systemdienste des Apple App Store",
+            "Pro-Produktinformationen",
+            "Berechtigungsprüfungen",
+            "zugehörige Diagnosen",
+            "Die App selbst stellt keine Netzwerkanfragen",
+        ),
+        "es": (
+            "servicios del sistema del Apple App Store",
+            "información de los productos Pro",
+            "comprobación de derechos",
+            "diagnósticos relacionados",
+            "La app en sí no hace peticiones de red al desarrollador",
+        ),
+    }
+    for language, needles in privacy_s5p3_markers.items():
+        for needle in needles:
+            check(
+                needle in catalog[language].get("privacy.s5p3", ""),
+                f"{language}: privacy section 5 Apple-services wording is missing ({needle!r})",
+            )
+
+    privacy_summary_markers = (
+        ("en", "privacy.summary2", "No developer account, developer server"),
+        ("en", "privacy.summary3", "audio and tape files are never uploaded to a developer server"),
+        ("zh-Hans", "privacy.summary2", "没有开发者账号"),
+        ("zh-Hans", "privacy.summary3", "音频和磁带文件绝不会被上传到开发者服务器"),
+        ("zh-Hant", "privacy.summary2", "沒有開發者帳號"),
+        ("zh-Hant", "privacy.summary3", "音訊與磁帶檔案絕不會被上傳到開發者伺服器"),
+        ("ja", "privacy.summary2", "開発者のアカウント、開発者サーバー"),
+        ("ja", "privacy.summary3", "音声ファイルとテープファイルが開発者サーバーにアップロードされることは一切ありません"),
+        ("ko", "privacy.summary2", "개발자 계정, 개발자 서버"),
+        ("ko", "privacy.summary3", "오디오와 테이프 파일은 개발자 서버에 업로드되는 일은 없습니다"),
+        ("fr", "privacy.summary2", "Aucun compte développeur, serveur développeur"),
+        ("fr", "privacy.summary3", "fichiers audio et de bandes ne sont jamais téléversés vers un serveur développeur"),
+        ("de", "privacy.summary2", "Kein Entwicklerkonto, kein Entwicklerserver"),
+        ("de", "privacy.summary3", "Audio- und Kassettendateien werden niemals auf einen Entwicklerserver hochgeladen"),
+        ("es", "privacy.summary2", "Sin cuenta de desarrollador, servidor del desarrollador"),
+        ("es", "privacy.summary3", "archivos de audio y de cinta nunca se suben a un servidor del desarrollador"),
+    )
+    for language, key, needle in privacy_summary_markers:
+        check(needle in catalog[language].get(key, ""), f"{language}: {key} missing updated summary copy ({needle!r})")
+    for language in LANGUAGES:
+        check(
+            catalog[language].get("privacy.summary2", "") != PRIVACY_OLD_SUMMARY2[language],
+            f"{language}: privacy.summary2 still uses the old bare no-account absolute",
+        )
 
     # External assets, trackers, and offline behavior -----------------------
     known_third_party = (
@@ -844,7 +1223,7 @@ def main() -> int:
     check(len(home_cards) == 3, f"home page must have exactly three content blocks, found {len(home_cards)}")
     check('class="faq"' not in home_source and "<details" not in home_source, "home page must not contain a FAQ section")
     check(not any(key.startswith("home.faq") for key in reference_keys), "homepage FAQ entries remain in the catalog")
-    check('datetime="2026-12-14"' in page_sources["privacy.html"], "privacy page must show the 2026-12-14 last-updated date")
+    check('datetime="2026-12-16"' in page_sources["privacy.html"], "privacy page must show the 2026-12-16 last-updated date")
     check('data-i18n="privacy.updatedDate"' in page_sources["privacy.html"], "privacy last-updated time must be translatable")
     for page in ("privacy.html", "manual.html"):
         source = page_sources[page]
@@ -871,12 +1250,42 @@ def main() -> int:
         "privacy policy",
         "december 13, 2026",
         "last updated",
-        "december 14, 2026",
+        "december 16, 2026",
+        "policy version",
+        "policy 1.1",
         "virtualtapelab 1.0.0",
         "about this policy",
         "independently developed and maintained by cacciatore",
         "all audio and file processing happens locally on your mac",
         "data not collected",
+        "the app store privacy answer remains data not collected",
+        "one-time pro purchase",
+        "restore purchases",
+        "apple app store",
+        "apple account",
+        "icloud",
+        "icloud keychain",
+        "personal icloud",
+        "non-personal purchased pro status",
+        "compatible apps from the same developer",
+        "source audio",
+        "appearance settings",
+        "100% local on your mac",
+        "never uploaded or synced to icloud",
+        "purchased pro entitlement",
+        "developer cannot access",
+        "apple’s privacy policy",
+        "app store system services",
+        "pro product information",
+        "entitlement checks",
+        "related diagnostics",
+        "the app itself makes no developer network requests",
+        "no developer account, developer server",
+        "audio and tape files are never uploaded to a developer server",
+        "broad network access",
+        "no developer network requests",
+        "system diagnostics",
+        "payment information",
         "security-scoped bookmarks",
         "sandbox",
         "microphone",
@@ -958,6 +1367,29 @@ def main() -> int:
     ):
         missing = [needle for needle in needles if fold(needle) not in haystack]
         check(not missing, f"{label}: required editorial content missing: {missing}")
+
+    # Home privacy summary: core work stays local, optional Pro/iCloud handled by Apple.
+    for language in LANGUAGES:
+        body = catalog[language].get("home.privacyBody", "")
+        check(
+            HOME_PRIVACY_REMOVED_ABSOLUTES[language] not in body.casefold(),
+            f"{language}: home.privacyBody keeps the removed all-processing absolute",
+        )
+        missing_home_privacy_markers = [
+            marker for marker in HOME_PRIVACY_REQUIRED_MARKERS[language] if marker not in body
+        ]
+        check(
+            not missing_home_privacy_markers,
+            f"{language}: home.privacyBody is missing the aligned Pro/iCloud wording: {missing_home_privacy_markers}",
+        )
+    check(
+        HOME_PRIVACY_REMOVED_ABSOLUTES["en"] not in home_source.casefold(),
+        "index.html: removed all-processing absolute remains in the home privacy fallback",
+    )
+    check(
+        catalog["en"]["home.privacyBody"] in home_source,
+        "index.html: home privacy fallback must match the aligned catalog copy",
+    )
 
     check(manual_text.find("7.1 batch converter") < manual_text.find("7.2 local library"), "manual 7.1 must precede 7.2")
     check("cell count" not in manual_text and "bit width" not in manual_text, "manual states forbidden cell or bit-width detail")
@@ -1131,6 +1563,11 @@ def main() -> int:
     print(f"PASS  links               {link_count} internal links, {anchor_count} resolved anchors, only one mailto address")
     print("PASS  offline assets      no external scripts/styles/fonts/resources; local CSP and one local JSON fetch")
     print("PASS  forbidden copy      0 banned matches across HTML, JS, CSS, SVG, README and all catalogs (CRC32 is the sole exception)")
+    print(f"PASS  privacy policy      policy {POLICY_VERSION}, effective {PRIVACY_EFFECTIVE_ON}, last updated {PRIVACY_UPDATED_ON}; Apple IAP/iCloud wording in all eight locales")
+    print(
+        f"PASS  privacy scan        0 internal-identifier hits; approved email {CONTACT_EMAIL} masked "
+        f"({masked_support_email_count} occurrence(s)); structural rel=canonical SEO link excluded"
+    )
     print("PASS  language switching  ?lang -> storage -> browser, live text/meta/html-language updates, no reload")
     print("PASS  SEO                 unique English titles/descriptions, canonical, Open Graph, Twitter card, mobile viewport")
     print("PASS  accessibility       skip link, landmarks, single h1, focus styles, >=4.5:1 core contrast")
